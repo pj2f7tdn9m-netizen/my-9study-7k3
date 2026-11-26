@@ -1,77 +1,4359 @@
-&lt;!DOCTYPE html&gt;
-
-&lt;html lang=&quot;ko&quot;&gt;
-
-&lt;head&gt;
-
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;
-
-&lt;title&gt;ahaboard 9급 — 공무원 일반행정 AI 화이트보드 튜터&lt;/title&gt;
-
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
-
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
-
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
-
-&lt;style&gt;
-
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ahaboard 9급 — 공무원 일반행정 AI 화이트보드 튜터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
 :root {
-
   --bg-cream: #FFFDF7;
-
   --bg-warm: #F6F1E6;
-
   --bg-card: #FFFFFF;
-
   --dot-color: #E6DFCE;
-
   --ink: #1B2336;
-
   --ink-muted: #667085;
-
   --ink-light: #98A2B3;
-
   --yellow: #FDE068;
-
   --yellow-soft: #FEF4C7;
-
   --yellow-hl: rgba(253, 224, 104, 0.72);
-
   --pink-hl: rgba(251, 182, 206, 0.65);
-
   --green-hl: rgba(167, 243, 208, 0.65);
-
   --blue-hl: rgba(191, 219, 254, 0.7);
-
   --red-pen: #E11D48;
-
   --blue-pen: #2563EB;
-
   --border: #E8E2D5;
-
   --shadow-sm: 0 2px 8px rgba(27, 35, 54, 0.06);
-
   --shadow-md: 0 8px 24px rgba(27, 35, 54, 0.09);
-
   --shadow-lg: 0 16px 40px rgba(27, 35, 54, 0.14);
-
-  --font-ui: &#39;Noto Sans KR&#39;, -apple-system, BlinkMacSystemFont, &#39;Apple SD Gothic Neo&#39;, sans-serif;
-
-  --font-hand: &#39;Gaegu&#39;, &#39;Nanum Pen Script&#39;, &#39;Apple SD Gothic Neo&#39;, cursive;
-
+  --font-ui: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-hand: 'Gaegu', 'Nanum Pen Script', 'Apple SD Gothic Neo', cursive;
   --radius-pill: 999px;
-
 }
 
-
-
 * {
-
   box-sizing: border-box;
-
   margin: 0;
-
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== Top Navigation ===== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(255, 253, 247, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(232, 226, 213, 0.7);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.brand-logo {
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.brand-logo span {
+  background: linear-gradient(transparent 58%, var(--yellow) 58%);
+  padding: 0 2px;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ink);
+  color: #FFF;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-warm);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+.nav-pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-pill.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.api-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.api-status-dot .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+.api-status-dot.connected .dot {
+  background: #10B981;
+}
+
+.nav-tutor-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--yellow-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+}
+
+.nav-tutor-btn:hover {
+  transform: scale(1.06);
+}
+
+/* ===== Main Container ===== */
+.main-wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* ===== Tutor Greeting Banner ===== */
+.greeting-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.tutor-avatar-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.tutor-avatar-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--yellow-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease;
+}
+
+.greeting-row:hover .tutor-avatar-circle {
+  transform: translateY(-2px);
+}
+
+.swap-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.speech-bubble {
+  position: relative;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  padding: 13px 20px;
+  border-radius: 18px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: var(--bg-warm);
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hl-mark {
+  background: linear-gradient(transparent 52%, var(--yellow) 52%);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.greeting-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ===== Mode Cards ===== */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s ease;
+}
+
+.mode-card:hover {
+  border-color: #C9BFA8;
+  transform: translateY(-1px);
+}
+
+.mode-card.active {
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  transform: translateY(-1px);
+}
+
+.mode-card svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ===== Unified Input Box ===== */
+.input-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 18px 14px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+
+.prompt-textarea {
+  width: 100%;
+  min-height: 92px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: transparent;
+}
+
+.prompt-textarea::placeholder {
+  color: var(--ink-light);
+}
+
+.attachment-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.attach-chip img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.attach-remove {
+  color: var(--ink-muted);
+  font-weight: 700;
+  padding: 0 3px;
+}
+
+.input-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F3EFE6;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.tool-btn:hover {
+  background: var(--bg-warm);
+}
+
+.subject-select {
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow-soft);
+  border: 1.5px solid #E7D286;
+  outline: none;
+  cursor: pointer;
+}
+
+.start-btn {
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  background: var(--ink);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.start-btn:hover {
+  background: #2C3754;
+  transform: translateY(-1px);
+}
+
+.start-btn:disabled {
+  background: #DFDACB;
+  color: #8E8777;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Quick Subject Prompt Chips */
+.quick-prompts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 30px;
+}
+
+.quick-label {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.quick-chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  transition: all 0.15s;
+}
+
+.quick-chip:hover {
+  background: var(--yellow-soft);
+  border-color: var(--ink);
+}
+
+/* ===== Recent Boards ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.section-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.boards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.board-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 122px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s ease;
+}
+
+.board-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.continue-pill {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.board-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  word-break: keep-all;
+}
+
+.board-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.board-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.subj-tag {
+  background: var(--bg-warm);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.card-del-btn {
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: var(--ink-light);
+  font-size: 13px;
+}
+
+.card-del-btn:hover {
+  background: #FEE2E2;
+  color: var(--red-pen);
+}
+
+/* ===== History & Settings Views ===== */
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.search-input {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  min-width: 210px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--ink);
+}
+
+.settings-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-card h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-cream);
+  font-size: 14px;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--ink);
+  background: #FFFFFF;
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #2C3754;
+}
+
+.btn-secondary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--bg-warm);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  background: #ECE5D5;
+}
+
+/* ===== Whiteboard Stage (Lecture & Review Fullscreen View) ===== */
+.board-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.stage-top-bar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 10px;
+}
+
+.stage-top-left, .stage-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  flex-wrap: wrap;
+}
+
+.float-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.float-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.float-circle:hover, .float-pill:hover {
+  background: #FFFFFF;
+  border-color: #C9BFA8;
+}
+
+.float-circle.active-tool {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+
+.badge-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+/* Pan & Zoom Viewport */
+.board-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.board-viewport:active {
+  cursor: grabbing;
+}
+
+.board-viewport.draw-cursor {
+  cursor: crosshair;
+}
+
+.board-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  min-height: 820px;
+  transform-origin: 0 0;
+  padding: 78px 60px 180px;
+  will-change: transform;
+}
+
+/* Annotation Canvas Overlay */
+#penCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 1800px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+#penCanvas.pen-active {
+  pointer-events: auto;
+}
+
+/* Pen Toolbar */
+.pen-toolbar {
+  position: absolute;
+  top: 62px;
+  right: 16px;
+  z-index: 35;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pen-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: transform 0.12s;
+}
+
+.pen-swatch.active {
+  border-color: var(--ink);
+  transform: scale(1.15);
+}
+
+.pen-mini-btn {
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+}
+
+.pen-mini-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+/* ===== Whiteboard Content Blocks (Handwritten Ahaboard Style) ===== */
+.wb-content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  align-items: start;
+}
+
+.wb-header-block {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+}
+
+.wb-main-title {
+  font-family: var(--font-hand);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  display: inline-block;
+  border-bottom: 4px solid var(--yellow);
+  padding-bottom: 2px;
+}
+
+.wb-step {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  position: relative;
+}
+
+.wb-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wb-step.full-span {
+  grid-column: 1 / -1;
+}
+
+.wb-step-title {
+  font-family: var(--font-hand);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wb-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.wb-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.wb-list li::before {
+  content: '•';
+  position: absolute;
+  left: 2px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Highlighter Animations */
+.hl-y, .hl-p, .hl-g {
+  position: relative;
+  display: inline;
+  padding: 0 4px;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  background-size: 0% 48%;
+  background-position: 0 88%;
+  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl-y { background-image: linear-gradient(var(--yellow-hl), var(--yellow-hl)); }
+.hl-p { background-image: linear-gradient(var(--pink-hl), var(--pink-hl)); }
+.hl-g { background-image: linear-gradient(var(--green-hl), var(--green-hl)); }
+
+.wb-step.visible .hl-y,
+.wb-step.visible .hl-p,
+.wb-step.visible .hl-g {
+  background-size: 100% 48%;
+}
+
+/* Red Hand-Drawn Circle */
+.red-circle-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 7px;
+  font-weight: 700;
+  color: #BE123C;
+}
+
+.red-circle-svg {
+  position: absolute;
+  inset: -5px -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 10px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.red-circle-path {
+  fill: none;
+  stroke: var(--red-pen);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 0.9s ease 0.25s;
+}
+
+.wb-step.visible .red-circle-path {
+  stroke-dashoffset: 0;
+}
+
+/* Sticky Note Card (matches IMG_2091) */
+.wb-sticky {
+  background: #FEF3C7;
+  border: 1.8px solid var(--ink);
+  border-radius: 6px;
+  padding: 16px 20px;
+  box-shadow: 4px 4px 0 rgba(27, 35, 54, 0.12);
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.wb-sticky-head {
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink);
+  border-bottom: 1.5px dashed rgba(27, 35, 54, 0.28);
+  padding-bottom: 4px;
+}
+
+/* 2-Column Comparison Table */
+.wb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wb-table th {
+  background: var(--yellow-soft);
+  border: 1.5px solid var(--ink);
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.wb-table td {
+  border: 1.5px solid rgba(27, 35, 54, 0.35);
+  padding: 8px 12px;
+  vertical-align: top;
+}
+
+/* Arrow Flowchart */
+.wb-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wb-flow-box {
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 2px 3px 0 rgba(27, 35, 54, 0.12);
+}
+
+.wb-flow-box.accent {
+  background: var(--yellow-soft);
+}
+
+.wb-flow-arrow {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--red-pen);
+}
+
+/* Horizontal Timeline */
+.wb-timeline {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 22px;
+  overflow-x: auto;
+}
+
+.wb-timeline::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.wb-tl-node {
+  position: relative;
+  flex: 1;
+  min-width: 150px;
+  padding-top: 22px;
+  text-align: center;
+  font-family: var(--font-hand);
+}
+
+.wb-tl-dot {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+}
+
+.wb-tl-year {
+  display: inline-block;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 1px 9px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.wb-tl-text {
+  font-size: 19px;
+  line-height: 1.35;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+
+/* English S/V/O Syntax Block */
+.wb-svo-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.8px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.svo-chunk {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.svo-word {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.svo-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #FFFFFF;
+}
+
+.svo-S .svo-word { background: var(--blue-hl); }
+.svo-S .svo-tag { background: #2563EB; }
+.svo-V .svo-word { background: var(--pink-hl); }
+.svo-V .svo-tag { background: #E11D48; }
+.svo-O .svo-word { background: var(--green-hl); }
+.svo-O .svo-tag { background: #059669; }
+.svo-M .svo-word { background: var(--yellow-hl); }
+.svo-M .svo-tag { background: #D97706; }
+
+/* 4-Choice Elimination Block */
+.wb-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-choice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 13px;
+}
+
+.wb-choice-item.wrong {
+  text-decoration: line-through;
+  text-decoration-color: var(--red-pen);
+  text-decoration-thickness: 2px;
+  color: var(--ink-muted);
+}
+
+.wb-choice-item.correct {
+  background: #ECFDF5;
+  border-color: #059669;
+  font-weight: 700;
+}
+
+.choice-badge {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.choice-badge.x { background: #FFE4E6; color: var(--red-pen); }
+.choice-badge.o { background: #D1FAE5; color: #047857; }
+
+/* Red Laser Pointer */
+.laser-pointer {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FF1E42;
+  box-shadow: 0 0 0 5px rgba(255, 30, 66, 0.25), 0 0 18px 6px rgba(255, 30, 66, 0.55);
+  z-index: 25;
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+  opacity: 0;
+}
+
+.laser-pointer.active {
+  opacity: 1;
+}
+
+/* Drawing Indicator (matches IMG_2093) */
+.drawing-indicator {
+  position: fixed;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.dot-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  opacity: 0.72;
+}
+
+.dot-cloud span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: dotPulse 1.3s infinite ease-in-out;
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.35; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.drawing-pill {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Bottom Subtitle & Floating Player (matches IMG_2093) ===== */
+.player-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.live-subtitle {
+  max-width: 760px;
+  text-align: center;
+  background: rgba(255, 253, 247, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 8px 18px;
+  border-radius: 14px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+  box-shadow: var(--shadow-sm);
+  pointer-events: auto;
+}
+
+.sub-spoken { color: var(--ink); }
+.sub-rest { color: var(--ink-light); font-weight: 500; }
+
+.player-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 12px;
+  box-shadow: var(--shadow-lg);
+  width: min(740px, 100%);
+  flex-wrap: nowrap;
+}
+
+.player-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.play-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-slider {
+  flex: 1;
+  min-width: 70px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.speed-group {
+  display: flex;
+  align-items: center;
+  background: var(--bg-warm);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.speed-btn {
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.speed-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.mute-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ask-now-btn {
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ask-now-btn:hover {
+  background: #FCD34D;
+}
+
+/* ===== Review Bottom Dock (matches IMG_2091) ===== */
+.review-dock {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+  right: 16px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.review-btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.review-pill-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: #F2EDE0;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.review-pill-btn:hover {
+  background: #E8E1CF;
+}
+
+.review-continue-btn {
+  pointer-events: auto;
+  padding: 11px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+}
+
+.review-continue-btn:hover {
+  background: #2C3754;
+}
+
+.bottom-left-tools {
+  position: absolute;
+  bottom: 20px;
+  left: 18px;
+  z-index: 36;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== Slide-out Conversation History Panel (matches IMG_2092) ===== */
+.chat-drawer {
+  position: absolute;
+  top: 64px;
+  bottom: 84px;
+  left: 16px;
+  width: min(330px, calc(100vw - 32px));
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(-115%);
+  transition: transform 0.25s ease;
+}
+
+.chat-drawer.open {
+  transform: translateX(0);
+}
+
+.chat-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.chat-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chat-msg-role {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-light);
+  margin-bottom: 3px;
+}
+
+.chat-msg-text {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg-cream);
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid #EFEAE0;
+}
+
+.chat-msg.user .chat-msg-text {
+  background: var(--yellow-soft);
+  border-color: #E7D286;
+}
+
+/* ===== Modals & Toasts ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(27, 35, 54, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 22px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-warm);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* Tutor Selector Modal (matches IMG_2094) */
+.tutor-modal-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+}
+
+.tutor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tutor-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: left;
+  transition: background 0.14s;
+}
+
+.tutor-option:hover {
+  background: var(--bg-warm);
+}
+
+.tutor-option.selected {
+  background: var(--yellow-soft);
+  border: 1.5px solid #E7D286;
+}
+
+.tutor-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.tutor-preview {
+  background: var(--bg-warm);
+  border-radius: 16px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.tutor-big-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #FFFFFF;
+}
+
+/* Quiz Modal */
+.quiz-q-card {
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.quiz-ox-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ox-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ox-btn.picked-ok {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #065F46;
+}
+
+.ox-btn.picked-no {
+  background: #FFE4E6;
+  border-color: var(--red-pen);
+  color: #9F1239;
+}
+
+.quiz-exp {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  background: #FFFFFF;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--ink);
+}
+
+/* Toast */
+.toast-wrap {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast-item {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: toastIn 0.22s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top-nav { padding: 10px 12px; }
+  .brand-badge, .api-status-dot span { display: none; }
+  .nav-pill { padding: 6px 11px; font-size: 12.5px; }
+  .boards-grid { grid-template-columns: 1fr; }
+  .mode-grid { gap: 8px; }
+  .mode-card { font-size: 13.5px; padding: 11px 8px; }
+  .tutor-modal-grid { grid-template-columns: 1fr; }
+  .tutor-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .tutor-option { flex-shrink: 0; }
+  .player-bar { gap: 6px; padding: 6px 8px; }
+  .speed-group { display: none; }
+  .bottom-left-tools { bottom: 118px; left: 12px; }
+  .wb-content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+<!-- Top Navigation -->
+<header class="top-nav">
+  <div class="brand-wrap" id="brandHomeBtn">
+    <div class="brand-logo"><span>aha</span>board</div>
+    <span class="brand-badge">9급 일반행정</span>
+  </div>
+
+  <nav class="nav-pills" aria-label="메인 탭">
+    <button type="button" class="nav-pill active" data-tab="lesson">수업</button>
+    <button type="button" class="nav-pill" data-tab="history">기록</button>
+    <button type="button" class="nav-pill" data-tab="settings">API 설정</button>
+  </nav>
+
+  <div class="nav-right">
+    <button type="button" id="navExportBtn" class="api-status-dot" title="Google 사이트 도구용 HTML 내보내기" style="background:var(--yellow-soft);border-color:#E7D286;color:var(--ink);">
+      <span>📤 사이트 내보내기</span>
+    </button>
+    <button type="button" id="navApiBadge" class="api-status-dot" title="API 연결 상태">
+      <i class="dot"></i>
+      <span id="navApiText">API 키 필요</span>
+    </button>
+    <button type="button" id="navTutorBtn" class="nav-tutor-btn" title="튜터 스타일 변경"></button>
+  </div>
+</header>
+
+<!-- ===== TAB 1: HOME / LESSON ===== -->
+<main id="tab-lesson" class="main-wrap">
+  <!-- Greeting Banner -->
+  <div class="greeting-row" id="greetingBanner" role="button" tabindex="0">
+    <div class="tutor-avatar-wrap">
+      <div class="tutor-avatar-circle" id="homeTutorAvatar"></div>
+      <div class="swap-badge" title="튜터 바꾸기">⇄</div>
+    </div>
+    <div class="speech-bubble">
+      <span id="greetingText">수험생님, 오늘은 어떤 <span class="hl-mark">합격 개념</span>을 그려볼까요?</span>
+      <span class="greeting-sub" id="greetingSub">루루 튜터 · 클릭해서 튜터 스타일 변경</span>
+    </div>
+  </div>
+
+  <!-- 3 Learning Mode Cards -->
+  <div class="mode-grid" id="modeGrid">
+    <button type="button" class="mode-card active" data-mode="topic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      주제
+    </button>
+    <button type="button" class="mode-card" data-mode="exam">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      시험 대비
+    </button>
+    <button type="button" class="mode-card" data-mode="homework">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      숙제
+    </button>
+  </div>
+
+  <!-- Unified Input Card -->
+  <section class="input-card">
+    <textarea id="promptInput" class="prompt-textarea" placeholder="어떤 9급 일반행정 주제를 배워볼까요? (예: '행정법 처분성 인정·부정 빈출 판례 정리해 줘', '신공공관리론 vs 뉴거버넌스 비교표와 두문자')"></textarea>
+    <div id="attachmentBar" class="attachment-bar hidden"></div>
+    <div class="input-toolbar">
+      <div class="toolbar-left">
+        <input type="file" id="fileInput" accept="image/*,.txt,.md,.csv" class="hidden">
+        <button type="button" id="attachBtn" class="tool-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          파일/이미지 첨부
+        </button>
+        <select id="subjectSelect" class="subject-select" aria-label="과목 선택">
+          <option value="행정법총론">행정법총론</option>
+          <option value="행정학개론">행정학개론</option>
+          <option value="영어">영어</option>
+          <option value="국어">국어</option>
+          <option value="한국사">한국사</option>
+        </select>
+      </div>
+      <button type="button" id="startLessonBtn" class="start-btn">
+        <span>시작</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Quick Sample Prompts -->
+  <div class="quick-prompts">
+    <span class="quick-label">바로 체험 ↘</span>
+    <button type="button" class="quick-chip" data-subj="행정법총론" data-mode="topic" data-q="행정소송 처분성 인정 vs 부정 빈출 판례 핵심만 비교해 줘">행정법 처분성 판례</button>
+    <button type="button" class="quick-chip" data-subj="행정학개론" data-mode="exam" data-q="신공공관리론(NPM)과 뉴거버넌스 핵심 비교표와 두문자 암기법 알려 줘">행정학 NPM 비교+두문자</button>
+    <button type="button" class="quick-chip" data-subj="영어" data-mode="topic" data-q="9급 영어 빈출 도치·분사구문 문장 S/V/O 분석하고 원어민 발음으로 설명해 줘">영어 S/V/O 구문분석</button>
+    <button type="button" class="quick-chip" data-subj="국어" data-mode="topic" data-q="국어 음운변동 교체·탈락·첨가·축약 도식으로 한눈에 정리해 줘">국어 음운변동 도식</button>
+    <button type="button" class="quick-chip" data-subj="한국사" data-mode="exam" data-q="고려 무신정권부터 공민왕 반원개혁까지 가로 연표로 정리해 줘">한국사 고려 연표</button>
+    <button type="button" class="quick-chip" data-subj="행정법총론" data-mode="homework" data-q="다음 중 행정행위의 부관에 대한 설명으로 옳지 않은 것은? ① 부담은 독립하여 쟁송 대상이 된다 ② 기속행위에도 법령 근거 없이 부관을 붙일 수 있다 ③ 사후부관은 법령 규정·유보·동의 시 가능하다 ④ 철회권 유보가 있어도 신뢰보호원칙은 적용된다">기출 4지선다 소거법</button>
+  </div>
+
+  <!-- Recent Boards -->
+  <section>
+    <div class="section-head">
+      <span class="section-title">최근 보드</span>
+      <button type="button" id="goAllHistoryBtn" class="section-link">전체 기록 &gt;</button>
+    </div>
+    <div id="recentBoardsGrid" class="boards-grid"></div>
+  </section>
+</main>
+
+<!-- ===== TAB 2: HISTORY ===== -->
+<main id="tab-history" class="main-wrap hidden">
+  <div class="section-head">
+    <h2 style="font-size:20px;font-weight:800;">내 학습 보드 기록</h2>
+    <span id="historyCount" style="font-size:13px;color:var(--ink-muted);font-weight:700;"></span>
+  </div>
+  <div class="filter-row">
+    <div class="filter-pills" id="historyFilterPills">
+      <button type="button" class="filter-pill active" data-filter="전체">전체</button>
+      <button type="button" class="filter-pill" data-filter="행정법총론">행정법총론</button>
+      <button type="button" class="filter-pill" data-filter="행정학개론">행정학개론</button>
+      <button type="button" class="filter-pill" data-filter="영어">영어</button>
+      <button type="button" class="filter-pill" data-filter="국어">국어</button>
+      <button type="button" class="filter-pill" data-filter="한국사">한국사</button>
+    </div>
+    <input type="text" id="historySearch" class="search-input" placeholder="보드 제목·내용 검색...">
+  </div>
+  <div id="allBoardsGrid" class="boards-grid"></div>
+</main>
+
+<!-- ===== TAB 3: API SETTINGS ===== -->
+<main id="tab-settings" class="main-wrap hidden">
+  <div class="settings-card">
+    <h3>
+      <span>🤖 Gemini API 연동 (gemini-2.5-flash)</span>
+    </h3>
+    <p class="settings-desc">Google AI Studio에서 발급받은 무료 Gemini API 키를 입력하면 5과목(국어·영어·한국사·행정법총론·행정학개론) 실시간 맞춤 판서, 기출문제 사진 분석, 중간 질문 답변이 실제 AI로 즉시 작동합니다.</p>
+    <div class="field-group">
+      <label class="field-label" for="geminiKeyInput">Gemini API Key</label>
+      <input type="password" id="geminiKeyInput" class="field-input" placeholder="AIzaSy...">
+    </div>
+    <div class="btn-row">
+      <button type="button" id="saveApiBtn" class="btn-primary">설정 저장</button>
+      <button type="button" id="testGeminiBtn" class="btn-secondary">연결 테스트</button>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h3><span>🎙️ TTS 음성 엔진 (한/영 자동 분리 교차 재생)</span></h3>
+    <p class="settings-desc">기본적으로 브라우저 내장 한국어/영어 음성을 문장 부호별 휴지기와 함께 자동 교차 재생합니다. OpenAI API 키를 추가로 입력하면 OpenAI 고품질 음성(tts-1)으로 자동 전환됩니다.</p>
+    <div class="field-group">
+      <label class="field-label" for="openaiKeyInput">OpenAI API Key (선택 사항 · 고품질 TTS용)</label>
+      <input type="password" id="openaiKeyInput" class="field-input" placeholder="sk-...">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="openaiVoiceSelect">OpenAI 음성 스타일</label>
+      <select id="openaiVoiceSelect" class="field-input">
+        <option value="nova">Nova (밝고 또렷한 여성 튜터)</option>
+        <option value="shimmer">Shimmer (부드럽고 차분한 여성 튜터)</option>
+        <option value="alloy">Alloy (중립적이고 안정적인 톤)</option>
+        <option value="onyx">Onyx (신뢰감 있는 남성 튜터)</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="saveTtsBtn" class="btn-primary">음성 설정 저장</button>
+      <button type="button" id="testTtsBtn" class="btn-secondary">한/영 교차 발음 테스트</button>
+    </div>
+  </div>
+
+  <div class="settings-card" style="border-color:#E7D286;background:#FFFDF5;">
+    <h3><span>🌐 Google 사이트 도구(sites.google.com) 실제 게시용 내보내기</span></h3>
+    <p class="settings-desc">아래 버튼으로 전체 단일 HTML 코드를 복사하거나 파일로 저장한 뒤, Google 사이트 도구의 <b>삽입(&lt;&gt;) &gt; 소스 코드</b> 탭에 그대로 붙여넣고 <b>게시</b>하세요. (외부 JS CDN 없음 · alert/confirm/마이크 미사용 · iframe 100% 호환)</p>
+    <div class="btn-row" style="margin-bottom:12px;">
+      <button type="button" id="copySiteHtmlBtn" class="btn-primary">📋 Google 사이트용 HTML 코드 복사</button>
+      <button type="button" id="downloadSiteHtmlBtn" class="btn-secondary">💾 index.html 파일 다운로드 (GitHub 업로드용)</button>
+    </div>
+    <ol style="font-size:12.5px;color:var(--ink-muted);padding-left:18px;line-height:1.7;">
+      <li><b>sites.google.com</b>에서 새 사이트(또는 기존 페이지)를 엽니다.</li>
+      <li>우측 메뉴 <b>삽입 &gt; 삽입(&lt;&gt;) &gt; 소스 코드</b> 탭에 복사한 코드를 붙여넣고 <b>다음 &gt; 삽입</b>을 누릅니다.</li>
+      <li>삽입된 블록의 모서리를 드래그해 가로·세로 크기를 화면에 맞게 넓힌 뒤 우측 상단 <b>게시</b>를 누릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="settings-card">
+    <h3><span>🛡️ 저장소 상태 및 학습 기록 백업</span></h3>
+    <p class="settings-desc" id="storageStatusText">저장소 상태를 확인하는 중...</p>
+    <div class="btn-row">
+      <button type="button" id="exportBackupBtn" class="btn-secondary">학습 기록 JSON 백업</button>
+      <button type="button" id="importBackupBtn" class="btn-secondary">백업 불러오기</button>
+      <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden">
+      <button type="button" id="resetSampleBtn" class="btn-secondary">기본 5과목 예시 보드 복원</button>
+    </div>
+  </div>
+</main>
+
+<!-- ===== WHITEBOARD LECTURE & REVIEW STAGE ===== -->
+<section id="boardStage" class="board-stage hidden" aria-label="화이트보드 수업 화면">
+  <!-- Top Bar -->
+  <div class="stage-top-bar">
+    <div class="stage-top-left">
+      <button type="button" id="stageBackBtn" class="float-circle" title="홈으로">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <!-- Lecture Mode Title Pill -->
+      <div id="lectureTitlePill" class="float-pill">
+        <span class="badge-yellow" id="lectureModeBadge">수업 중</span>
+        <span id="lectureTitleText">행정법 핵심 판례</span>
+      </div>
+      <!-- Review Mode Zoom Controls -->
+      <div id="reviewZoomPill" class="float-pill hidden">
+        <button type="button" id="zoomOutBtn" title="축소" style="font-size:16px;padding:0 4px;">−</button>
+        <span id="zoomLabel" style="min-width:44px;text-align:center;">85%</span>
+        <button type="button" id="zoomInBtn" title="확대" style="font-size:16px;padding:0 4px;">+</button>
+        <button type="button" id="zoomResetBtn" style="font-size:11.5px;color:var(--ink-muted);padding-left:4px;border-left:1px solid var(--border);">맞춤</button>
+      </div>
+    </div>
+
+    <div class="stage-top-right">
+      <!-- Lecture Mode Step Counter -->
+      <div id="stepCounterPill" class="float-pill">단계 1 / 5</div>
+      <button type="button" id="closeStageBtn" class="float-pill">✕ 닫기</button>
+      <!-- Review Mode Pen & PNG Buttons -->
+      <button type="button" id="togglePenBtn" class="float-circle hidden" title="Apple Pencil / 직접 필기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+      <button type="button" id="downloadPngBtn" class="float-circle hidden" title="PNG 이미지 다운로드">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Pen Annotation Toolbar (Review Mode) -->
+  <div id="penToolbar" class="pen-toolbar hidden">
+    <button type="button" class="pen-swatch active" data-color="#1B2336" style="background:#1B2336;" title="검정 펜"></button>
+    <button type="button" class="pen-swatch" data-color="#E11D48" style="background:#E11D48;" title="빨강 펜"></button>
+    <button type="button" class="pen-swatch" data-color="#2563EB" style="background:#2563EB;" title="파랑 펜"></button>
+    <button type="button" class="pen-swatch" data-color="rgba(253,224,104,0.55)" style="background:#FDE068;" title="노랑 형광펜"></button>
+    <button type="button" id="penEraserBtn" class="pen-mini-btn">지우개</button>
+    <button type="button" id="penClearBtn" class="pen-mini-btn">필기 지우기</button>
+    <button type="button" id="fingerDrawToggle" class="pen-mini-btn" title="기본: Apple Pencil 필기 + 손가락 스크롤 분리">손가락 필기: 꺼짐</button>
+  </div>
+
+  <!-- Pannable & Zoomable Whiteboard Viewport -->
+  <div id="boardViewport" class="board-viewport">
+    <div id="boardWorld" class="board-world">
+      <div id="laserPointer" class="laser-pointer"></div>
+      <div id="wbContent" class="wb-content"></div>
+      <canvas id="penCanvas" width="1280" height="1800"></canvas>
+    </div>
+  </div>
+
+  <!-- Drawing Indicator (Color Dot Cloud + Pill) -->
+  <div id="drawingIndicator" class="drawing-indicator hidden">
+    <div class="dot-cloud" id="dotCloud"></div>
+    <div class="drawing-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>그림을 그리는 중이에요...</span>
+    </div>
+  </div>
+
+  <!-- Left Slide-out Conversation History Drawer -->
+  <aside id="chatDrawer" class="chat-drawer" aria-label="대화 기록">
+    <div class="chat-drawer-head">
+      <span>대화 기록</span>
+      <button type="button" id="closeChatDrawerBtn" style="font-size:18px;padding:2px 6px;">✕</button>
+    </div>
+    <div id="chatDrawerBody" class="chat-drawer-body"></div>
+  </aside>
+
+  <!-- Bottom Left Tools (Review Mode) -->
+  <div id="reviewLeftTools" class="bottom-left-tools hidden">
+    <button type="button" id="reviewTutorBtn" class="player-avatar" title="튜터 변경"></button>
+    <button type="button" id="openChatDrawerBtn" class="float-circle" title="대화 기록 열기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Lecture Bottom Player Dock -->
+  <div id="playerDock" class="player-dock">
+    <div id="liveSubtitle" class="live-subtitle">
+      <span class="sub-spoken"></span><span class="sub-rest"></span>
+    </div>
+    <div class="player-bar">
+      <button type="button" id="playerTutorBtn" class="player-avatar" title="튜터 변경"></button>
+      <button type="button" id="playPauseBtn" class="play-toggle-btn" title="재생 / 일시정지">
+        <svg id="playIconSvg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <input type="range" id="stepSlider" class="step-slider" min="0" max="4" value="0" step="1" aria-label="수업 단계">
+      <div class="speed-group" id="speedGroup">
+        <button type="button" class="speed-btn active" data-speed="1">1x</button>
+        <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+        <button type="button" class="speed-btn" data-speed="2">2x</button>
+      </div>
+      <button type="button" id="muteBtn" class="mute-btn" title="음소거 전환">
+        <svg id="muteIconSvg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button type="button" id="askNowBtn" class="ask-now-btn">잠깐만요, 질문!</button>
+    </div>
+  </div>
+
+  <!-- Review Bottom Dock -->
+  <div id="reviewDock" class="review-dock hidden">
+    <div class="review-btn-row">
+      <button type="button" id="endReviewBtn" class="review-pill-btn">복습 종료</button>
+      <button type="button" id="replayLessonBtn" class="review-pill-btn">수업 다시 보기</button>
+      <button type="button" id="openQuizBtn" class="review-pill-btn">수업 복습 (O/X 퀴즈)</button>
+    </div>
+    <button type="button" id="continueLessonBtn" class="review-continue-btn">수업 이어서 하기</button>
+  </div>
+</section>
+
+<!-- ===== MODAL: TUTOR SELECTOR ===== -->
+<div id="tutorModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close-modal="tutorModal">✕</button>
+    <h3 class="modal-title">튜터를 골라 보세요</h3>
+    <p class="modal-subtitle">수업 중에 언제든 바꿀 수 있어요 · 9급 일반행정 맞춤 스타일</p>
+    <div class="tutor-modal-grid">
+      <div id="tutorOptionList" class="tutor-list"></div>
+      <div class="tutor-preview">
+        <div id="tutorPreviewAvatar" class="tutor-big-avatar"></div>
+        <h4 id="tutorPreviewName" style="font-size:20px;font-weight:800;margin-bottom:4px;">Lulu</h4>
+        <div id="tutorPreviewTag" style="font-size:13.5px;font-weight:700;margin-bottom:8px;"></div>
+        <p id="tutorPreviewDesc" style="font-size:13px;color:var(--ink-muted);margin-bottom:18px;line-height:1.5;"></p>
+        <button type="button" id="confirmTutorBtn" class="btn-primary" style="width:100%;">이 튜터로 선택</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: ASK QUESTION / CONTINUE LESSON ===== -->
+<div id="askModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:480px;">
+    <button type="button" class="modal-close" data-close-modal="askModal">✕</button>
+    <h3 class="modal-title" id="askModalTitle">잠깐만요, 질문 있어요!</h3>
+    <p class="modal-subtitle" id="askModalSub">이해가 안 되는 부분이나 추가 판례·예시를 텍스트로 물어보세요.</p>
+    <textarea id="askModalInput" class="field-input" rows="4" placeholder="예: 건축신고 반려가 왜 처분성이 인정되나요? / 다른 암기 두문자도 알려주세요"></textarea>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+      <button type="button" class="btn-secondary" data-close-modal="askModal">취소</button>
+      <button type="button" id="submitAskBtn" class="btn-primary">튜터에게 물어보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: O/X 3-QUESTION QUIZ ===== -->
+<div id="quizModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:560px;">
+    <button type="button" class="modal-close" data-close-modal="quizModal">✕</button>
+    <h3 class="modal-title">수업 복습 O/X 퀴즈</h3>
+    <p class="modal-subtitle" id="quizSubtitle">방금 칠판에서 배운 핵심 3문제로 완벽하게 정리해 보세요!</p>
+    <div id="quizContainer"></div>
+    <div id="quizScoreBox" class="hidden" style="text-align:center;padding:12px;background:var(--yellow-soft);border-radius:12px;font-weight:800;margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: QUICK GEMINI API KEY SETUP ===== -->
+<div id="apiPromptModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:460px;">
+    <button type="button" class="modal-close" data-close-modal="apiPromptModal">✕</button>
+    <h3 class="modal-title">Gemini API 키를 연결해 주세요</h3>
+    <p class="modal-subtitle">실제 AI 화이트보드 강의를 생성하려면 Google AI Studio의 무료 Gemini API 키가 필요합니다. 입력한 키는 내 기기 브라우저에만 저장됩니다.</p>
+    <div class="field-group">
+      <label class="field-label" for="quickGeminiKeyInput">Gemini API Key</label>
+      <input type="password" id="quickGeminiKeyInput" class="field-input" placeholder="AIzaSy...">
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+      <button type="button" class="btn-secondary" data-close-modal="apiPromptModal">취소</button>
+      <button type="button" id="saveQuickApiBtn" class="btn-primary">저장하고 바로 수업 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: CUSTOM CONFIRM ===== -->
+<div id="confirmModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:380px;text-align:center;">
+    <h3 class="modal-title" id="confirmTitle" style="font-size:17px;">확인</h3>
+    <p class="modal-subtitle" id="confirmMessage" style="margin-top:8px;"></p>
+    <div class="btn-row" style="justify-content:center;margin-top:16px;">
+      <button type="button" id="confirmCancelBtn" class="btn-secondary">취소</button>
+      <button type="button" id="confirmOkBtn" class="btn-primary" style="background:var(--red-pen);">삭제</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 1. Google Sites Sandbox-Safe Storage ===== */
+  var memoryStore = {};
+  var storageAvailable = false;
+
+  try {
+    var testKey = '__ahaboard_test__';
+    window.localStorage.setItem(testKey, '1');
+    window.localStorage.removeItem(testKey);
+    storageAvailable = true;
+  } catch (e) {
+    storageAvailable = false;
+  }
+
+  function safeGet(key, fallback) {
+    try {
+      if (storageAvailable) {
+        var raw = window.localStorage.getItem(key);
+        if (raw !== null) return JSON.parse(raw);
+      }
+    } catch (e) {
+      storageAvailable = false;
+    }
+    if (Object.prototype.hasOwnProperty.call(memoryStore, key)) {
+      return memoryStore[key];
+    }
+    return fallback;
+  }
+
+  function safeSet(key, val) {
+    memoryStore[key] = val;
+    try {
+      if (storageAvailable) {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      }
+    } catch (e) {
+      storageAvailable = false;
+    }
+  }
+
+  /* ===== 2. Tutors (Inline SVG Avatars) ===== */
+  function makeAvatarSvg(bg, hair, skin, shirt, accessory) {
+    var acc = '';
+    if (accessory === 'star') {
+      acc = '<circle cx="62" cy="34" r="4" fill="#F472B6"/>';
+    } else if (accessory === 'glasses') {
+      acc = '<rect x="33" y="45" width="14" height="10" rx="3" fill="none" stroke="#1B2336" stroke-width="2.2"/><rect x="53" y="45" width="14" height="10" rx="3" fill="none" stroke="#1B2336" stroke-width="2.2"/><line x1="47" y1="50" x2="53" y2="50" stroke="#1B2336" stroke-width="2.2"/>';
+    } else if (accessory === 'cap') {
+      acc = '<path d="M26 36 Q50 18 74 36 Z" fill="#2563EB" stroke="#1B2336" stroke-width="2"/>';
+    } else if (accessory === 'cat') {
+      return '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="' + bg + '"/><polygon points="24,42 32,18 46,34" fill="#FDBA74" stroke="#1B2336" stroke-width="2.5"/><polygon points="76,42 68,18 54,34" fill="#FDBA74" stroke="#1B2336" stroke-width="2.5"/><circle cx="50" cy="56" r="28" fill="#FED7AA" stroke="#1B2336" stroke-width="2.5"/><circle cx="40" cy="52" r="3" fill="#1B2336"/><circle cx="60" cy="52" r="3" fill="#1B2336"/><polygon points="47,58 53,58 50,62" fill="#E11D48"/><path d="M43 65 Q50 71 57 65" fill="none" stroke="#1B2336" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    }
+    return '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="' + bg + '"/><path d="M18 98 C22 76 78 76 82 98 Z" fill="' + shirt + '" stroke="#1B2336" stroke-width="2.5"/><path d="M26 52 C24 22 76 22 74 52 L74 66 C74 70 26 70 26 66 Z" fill="' + hair + '" stroke="#1B2336" stroke-width="2.5"/><circle cx="50" cy="52" r="21" fill="' + skin + '" stroke="#1B2336" stroke-width="2.5"/><path d="M29 44 Q50 32 71 44 L71 36 Q50 22 29 36 Z" fill="' + hair + '"/><circle cx="42" cy="50" r="2.6" fill="#1B2336"/><circle cx="58" cy="50" r="2.6" fill="#1B2336"/><path d="M44 60 Q50 66 56 60" fill="none" stroke="#1B2336" stroke-width="2.3" stroke-linecap="round"/>' + acc + '</svg>';
+  }
+
+  var TUTORS = [
+    {
+      id: 'lulu',
+      name: '루루 (Lulu)',
+      shortName: '루루',
+      tagline: '모든 지식을 썰로 풀어 주는',
+      desc: '복잡한 행정법 판례나 한국사 흐름도 재밌는 이야기처럼 풀고, 시험 함정까지 짚어 줘요.',
+      persona: '친근하고 활기찬 구어체(~예요, ~거든요)로 비유와 스토리텔링을 섞어 설명하는 9급 과외 선생님 루루',
+      pitch: 1.08,
+      svg: makeAvatarSvg('#FCE7F3', '#1E293B', '#FDE68A', '#F472B6', 'star')
+    },
+    {
+      id: 'theo',
+      name: '테오 (Theo)',
+      shortName: '테오',
+      tagline: '족집게 두문자·압축 암기 마스터',
+      desc: '행정학 비교표와 두문자, 시험 직전 회독용 핵심 키워드만 딱딱 정리해 줘요.',
+      persona: '명쾌하고 속도감 있게 핵심 키워드와 두문자 암기법 중심으로 정리하는 9급 일타 강사 테오',
+      pitch: 0.94,
+      svg: makeAvatarSvg('#DBEAFE', '#1E293B', '#FED7AA', '#3B82F6', 'cap')
+    },
+    {
+      id: 'nora',
+      name: '노라 (Nora)',
+      shortName: '노라',
+      tagline: '판례·조문 정밀 분석가',
+      desc: '행정법총론 처분성·기속/재량·소송요건의 논리 구조를 빈틈없이 분석해 줘요.',
+      persona: '차분하고 논리적으로 법리 쟁점과 대법원 판례 결론을 정확히 구분해 주는 노라',
+      pitch: 1.0,
+      svg: makeAvatarSvg('#DCFCE7', '#0F172A', '#FDBA74', '#10B981', 'glasses')
+    },
+    {
+      id: 'rocco',
+      name: '로코 (Rocco)',
+      shortName: '로코',
+      tagline: '스파르타 4지선다 소거법 코치',
+      desc: '기출 선지에서 출제자가 파놓은 오답 함정 키워드만 콕 집어 소거하는 실전형 튜터예요.',
+      persona: '단호하고 실전 감각 넘치게 4지선다 오답 키워드를 소거해 주는 기출 코치 로코',
+      pitch: 0.9,
+      svg: makeAvatarSvg('#FEE2E2', '#1C1917', '#D6A47E', '#EF4444', 'none')
+    },
+    {
+      id: 'ziggy',
+      name: '지기 (Ziggy)',
+      shortName: '지기',
+      tagline: '구문·음운 도식화 전문가',
+      desc: '영어 S/V/O 문장 구조와 국어 음운변동 과정을 칠판 화살표로 한눈에 그려 줘요.',
+      persona: '시각적 구조와 문법 규칙을 깔끔하게 도식화해 설명하는 영어·국어 전문가 지기',
+      pitch: 1.02,
+      svg: makeAvatarSvg('#EDE9FE', '#312E81', '#FDE68A', '#8B5CF6', 'glasses')
+    },
+    {
+      id: 'miso',
+      name: '미소 (Miso)',
+      shortName: '미소',
+      tagline: '따뜻한 합격 페이스메이커',
+      desc: '지칠 때도 다정하게 응원하며 기초 개념부터 천천히 이해될 때까지 반복해 줘요.',
+      persona: '따뜻하고 격려하는 말투로 기초부터 차근차근 설명하는 고양이 튜터 미소',
+      pitch: 1.12,
+      svg: makeAvatarSvg('#FEF3C7', '#92400E', '#FED7AA', '#F59E0B', 'cat')
+    }
+  ];
+
+  /* ===== 3. Pre-loaded 9급 일반행정 5과목 Sample Boards ===== */
+  var SAMPLE_BOARDS = [
+    {
+      id: 'sample_adminlaw_1',
+      title: '행정법 핵심 빈출 판례: 처분성 인정 vs 부정',
+      subject: '행정법총론',
+      mode: 'topic',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'bullets',
+          title: '1. 항고소송 대상(처분성) 판단 공식',
+          items: [
+            '핵심 기준: 국민의 {hl_y:직접적 권리·의무 변동}을 가져오는 공권력 행사인가?',
+            '단순한 내부 통보나 사실행위는 {hl_p:처분성 부정(X)}이 원칙이에요.'
+          ],
+          speech: '안녕하세요! 시험 직전에 꼭 챙겨야 할 행정법 핵심 빈출 판례의 처분성 결론만 빠르게 짚어드릴게요. 판단 공식은 딱 하나예요. 국민의 직접적인 권리나 의무에 변동을 주는지 여부입니다.'
+        },
+        {
+          type: 'table',
+          title: '2. 빈출 판례 2단 비교 (인정 O vs 부정 X)',
+          headers: ['처분성 인정 (O)', '처분성 부정 (X)'],
+          rows: [
+            ['{hl_y:건축신고 반려행위} (수리거부)', '{circle:환지계획} (구속적 계획 아님)'],
+            ['토지대장 지목변경신청 반려', '일반재산 대부 (사법상 계약)'],
+            ['개발제한구역 지정 고시', '시행규칙상 면허처분기준 (내부준칙)'],
+            ['재개발조합 설립인가 (설권적 처분)', '단순 사실행위·알선·권고']
+          ],
+          speech: '칠판 비교표를 보세요. 왼쪽처럼 건축신고 반려행위, 토지대장 지목변경신청 반려, 개발제한구역 지정 고시는 권리에 직접 영향을 주므로 처분성이 인정돼요. 반면 오른쪽의 환지계획이나 일반재산 대부, 시행규칙상 내부준칙은 처분성이 부정됩니다.'
+        },
+        {
+          type: 'sticky',
+          title: '오늘의 합격 요약 포스트잇',
+          items: [
+            '• 건축신고 반려 = 처분 (O) / 착공신고 반려 = 처분 (O)',
+            '• 행정재산 사용허가 = 특허·처분 (O) vs 일반재산 대부 = 사법계약 (X)',
+            '• 무효 판단 기준: {hl_y:중대하고 명백}해야 당연무효!'
+          ],
+          speech: '마지막 포스트잇 요약 꼭 눈에 담아두세요! 행정재산 사용허가는 공법상 처분이지만, 일반재산 대부는 사법상 계약이라 처분이 아닙니다. 시험에서 가장 자주 꼬아내는 포인트예요.'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: '시험 직전에 꼭 챙겨야 할 행정법 핵심 빈출 판례의 처분성 결론만 빠르게 짚어드릴게요.' },
+        { role: 'tutor', text: '건축신고 반려나 지목변경신청 반려처럼 국민의 권리에 직접 영향을 주면 처분성이 인정되고, 환지계획이나 일반재산 대부는 부정됩니다.' }
+      ],
+      quiz: [
+        { q: '건축법상 건축신고 반려행위는 항고소송의 대상이 되는 처분에 해당한다.', a: 'O', exp: '대법원은 장차 건축허가 취소 등 법적 불안을 조기에 해소할 필요가 있으므로 건축신고 반려의 처분성을 인정합니다.' },
+        { q: '국유 일반재산의 대부계약은 공권력 행사로서 항고소송의 대상인 처분이다.', a: 'X', exp: '일반재산의 대부는 사경제 주체로서 행하는 사법상 계약이므로 처분성이 부정됩니다.' },
+        { q: '토지대장상 지목변경신청을 반려한 행위는 처분성이 인정된다.', a: 'O', exp: '토지소유자의 실체적 권리관계에 밀접한 관련이 있으므로 처분성이 인정됩니다.' }
+      ]
+    },
+    {
+      id: 'sample_adminsci_1',
+      title: '신공공관리론(NPM) vs 뉴거버넌스 핵심 비교 + 두문자',
+      subject: '행정학개론',
+      mode: 'exam',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'table',
+          title: '1. NPM vs 뉴거버넌스 핵심 비교표',
+          headers: ['구분', '신공공관리론 (NPM)', '뉴거버넌스 (New Governance)'],
+          rows: [
+            ['이론 기반', '{hl_y:신제도주의 경제학} · 공공선택론', '{hl_g:사회자본론} · 네트워크 이론'],
+            ['핵심 기제', '{circle:시장·경쟁} (고객 지향)', '신뢰·협력 네트워크 (시민 참여)'],
+            ['정부 역할', '방향잡기 (노젓기 X)', '조정자 · 중개자 (파트너십)'],
+            ['인간관', '이기적·합리적 경제인', '상호의존적·협력적 사회인']
+          ],
+          speech: '행정학에서 매년 출제되는 신공공관리론과 뉴거버넌스 비교입니다. 신공공관리론은 시장과 경쟁을 강조하고, 뉴거버넌스는 신뢰와 협력 네트워크를 강조한다는 큰 틀부터 잡으세요.'
+        },
+        {
+          type: 'flow',
+          title: '2. 패러다임 변화 흐름도',
+          nodes: ['전통적 관료제 (계층·규칙)', '신공공관리론 (시장·효율)', '뉴거버넌스 (네트워크·신뢰)', '신공공서비스론 (시민봉사)'],
+          speech: '흐름도를 보시면 전통적 관료제의 비효율을 시장으로 고치려 한 게 신공공관리론이고, 시장의 한계를 협력 네트워크로 보완한 게 뉴거버넌스, 더 나아가 시민에 대한 봉사를 강조한 게 신공공서비스론입니다.'
+        },
+        {
+          type: 'sticky',
+          title: '테오의 1초 두문자 암기 카드',
+          items: [
+            '• NPM 특징: {hl_y:[시·경·고·성]} → 시장주의 · 경쟁원리 · 고객지향 · 성과중심',
+            '• 뉴거버넌스: {hl_p:[신·협·네·참]} → 신뢰 · 협력 · 네트워크 · 시민참여',
+            '• 공통점 함정: 둘 다 {circle:노젓기보다 방향잡기}와 분권화를 중시!'
+          ],
+          speech: '두문자로 외우세요! NPM은 시경고성, 뉴거버넌스는 신협네참! 그리고 시험 함정으로 공통점을 자주 묻는데, 둘 다 분권화와 방향잡기를 중시한다는 점 절대 놓치지 마세요.'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: '신공공관리론(시·경·고·성)과 뉴거버넌스(신·협·네·참)의 차이점과 공통점을 칠판에 정리했어요.' }
+      ],
+      quiz: [
+        { q: '신공공관리론(NPM)은 시민을 공동체 구성원보다는 서비스의 "고객"으로 인식한다.', a: 'O', exp: 'NPM은 시장원리를 도입해 국민을 행정서비스의 고객(Customer)으로 파악합니다.' },
+        { q: '뉴거버넌스는 계층적 통제와 시장 경쟁을 가장 핵심적인 조정 기제로 삼는다.', a: 'X', exp: '뉴거버넌스의 핵심 조정 기제는 시장 경쟁이 아니라 신뢰와 협력에 기반한 네트워크입니다.' },
+        { q: '신공공관리론과 뉴거버넌스는 모두 정부의 노젓기보다 방향잡기 역할을 강조한다.', a: 'O', exp: '두 이론 모두 작은 정부, 분권화, 방향잡기(Steering)를 공통적으로 강조합니다.' }
+      ]
+    },
+    {
+      id: 'sample_english_1',
+      title: '9급 영어 구문 S/V/O 분석 & 반전 독해 공식',
+      subject: '영어',
+      mode: 'topic',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'svo',
+          title: '1. 기출 핵심 문장 S / V / O / M 분석',
+          chunks: [
+            { w: 'However,', t: 'M' },
+            { w: 'recent research', t: 'S' },
+            { w: 'reveals', t: 'V' },
+            { w: 'that moderate stress enhances performance.', t: 'O' }
+          ],
+          translation: '하지만 최근 연구는 적당한 스트레스가 수행 능력을 높여 준다는 것을 밝혀낸다.',
+          speech: '9급 영어 독해에서 가장 자주 나오는 통념과 반전 문장을 분석해 볼게요. However, recent research reveals that moderate stress enhances performance. 여기서 접속부사 However 뒤에 진짜 주제가 나와요! recent research가 주어 S, reveals가 동사 V, that절 전체가 목적어 O입니다.'
+        },
+        {
+          type: 'bullets',
+          title: '2. 주제·제목 3초 스캔 공식',
+          items: [
+            '통념(Myth): {hl_p:Many people believe...} 는 미끼 문장이에요.',
+            '반전(Truth): {hl_y:However, In fact, But} 뒤가 {circle:진짜 정답 근거}!',
+            '의무 시그널: should, must, crucial, vital 이 나오면 바로 형광펜!'
+          ],
+          speech: '독해 지문에서 Many people believe 처럼 통념으로 시작하면 무조건 뒤에 반전이 옵니다. However, In fact, But 같은 역접 뒤 문장과 should, crucial 같은 강조 표현을 찾으면 정답이 바로 보여요.'
+        },
+        {
+          type: 'sticky',
+          title: '오늘의 영어 암기 포인트',
+          items: [
+            '• enhance = 높이다, 향상시키다 (improve, boost)',
+            '• moderate = 적당한, 온건한 (↔ extreme 극단적인)',
+            '• reveal = 드러내다, 밝히다'
+          ],
+          speech: '핵심 어휘 세 개만 복습할게요. enhance는 향상시키다, moderate는 적당한, reveal은 밝히다입니다. 꼭 소리 내어 따라 읽어 보세요!'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: 'However, recent research reveals that moderate stress enhances performance. 문장의 S/V/O 구조와 통념-반전 독해 공식을 정리했습니다.' }
+      ],
+      quiz: [
+        { q: '영어 독해에서 "Many people believe..."로 시작하는 문장은 보통 글쓴이의 최종 주장(정답)이다.', a: 'X', exp: '통념(Myth) 제시 후 However 등으로 반박하며 진짜 주제를 제시하는 경우가 매우 많습니다.' },
+        { q: '문장 "Recent research reveals that..."에서 that절은 동사 reveals의 목적어(O) 역할을 한다.', a: 'O', exp: '명사절 접속사 that이 이끄는 절이 타동사 reveals의 목적어입니다.' },
+        { q: '영단어 moderate는 "극단적인"이라는 뜻을 가진다.', a: 'X', exp: 'moderate는 "적당한, 온건한"이라는 뜻이며 반의어가 extreme입니다.' }
+      ]
+    },
+    {
+      id: 'sample_korean_1',
+      title: '국어 음운변동 4대 유형 도식 (교체·탈락·첨가·축약)',
+      subject: '국어',
+      mode: 'topic',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'table',
+          title: '1. 음운변동 4대 유형 한눈에 비교',
+          headers: ['유형', '음운 개수 변화', '대표 현상 및 예시'],
+          rows: [
+            ['{hl_y:교체 (대치)}', '변화 없음 (0)', '음절 끝소리 규칙, 비음화(국물→[궁물]), 구개음화(같이→[가치])'],
+            ['{hl_p:탈락}', '줄어듦 (-1)', '자음군 단순화(값→[갑]), ㅎ탈락(좋아→[조아])'],
+            ['{hl_g:첨가}', '늘어남 (+1)', 'ㄴ첨가(솜이불→[솜니불]), 반모음 첨가'],
+            ['{circle:축약}', '줄어듦 (-1)', '거센소리되기: ㄱ·ㄷ·ㅂ·ㅈ + ㅎ → ㅋ·ㅌ·ㅍ·ㅊ (축하→[추카])']
+          ],
+          speech: '국어 문법의 단골 출제 영역인 음운변동 4대 유형이에요. 먼저 음운 개수가 변하는지부터 보세요. 교체는 개수 그대로, 탈락과 축약은 하나 줄고, 첨가는 하나 늘어납니다.'
+        },
+        {
+          type: 'flow',
+          title: '2. 복합 음운변동 출제 1순위: 읊고 → [읍꼬]',
+          nodes: ['읊고 (원형)', '음절 끝소리 규칙: ㄿ→ㄼ? X (ㅍ→ㅂ)', '자음군 단순화 (탈락): [읍고]', '된소리되기 (교체): [읍꼬]'],
+          speech: '시험에 정말 자주 나오는 읊고의 발음 과정을 화살표로 따라가 볼게요. 먼저 겹받침 ㄿ에서 자음군 단순화가 일어나고 음절 끝소리 규칙으로 ㅂ이 된 뒤, 된소리되기가 적용되어 최종적으로 읍꼬로 발음됩니다.'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: '국어 음운변동 4대 유형(교체·탈락·첨가·축약)과 복합 변동 예시를 도식으로 정리했습니다.' }
+      ],
+      quiz: [
+        { q: '구개음화(같이 → [가치])는 음운의 개수가 줄어드는 축약 현상이다.', a: 'X', exp: '구개음화는 ㄷ·ㅌ이 ㅈ·ㅊ으로 바뀌는 "교체" 현상이며, 형식형태소 "이"의 ㅇ은 음가가 없으므로 음운 개수 변화가 없습니다.' },
+        { q: '자음군 단순화(값 → [갑])는 탈락 현상에 해당한다.', a: 'O', exp: '겹받침 중 하나가 탈락하여 발음되므로 탈락입니다.' },
+        { q: '거센소리되기(좋고 → [조코])는 두 자음이 하나로 합쳐지는 축약이다.', a: 'O', exp: 'ㅎ과 ㄱ이 합쳐져 ㅋ이 되는 자음 축약(거센소리되기)입니다.' }
+      ]
+    },
+    {
+      id: 'sample_history_1',
+      title: '고려 대몽항쟁 ~ 공민왕 반원개혁 가로 타임라인',
+      subject: '한국사',
+      mode: 'exam',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'timeline',
+          title: '1. 고려 후기 핵심 사건 가로 연표',
+          nodes: [
+            { year: '1232', text: '강화도 천도 (최우) · 대몽항쟁 시작' },
+            { year: '1270', text: '개경 환도 · 삼별초 항쟁 (배중손)' },
+            { year: '1274~', text: '원 간섭기 · 정동행성 · 권문세족 성장' },
+            { year: '1351~', text: '공민왕 반원개혁 (쌍성총관부 수복)' }
+          ],
+          speech: '한국사 순서 배열 문제에서 매년 나오는 고려 후기 핵심 연표예요! 1232년 최우의 강화도 천도로 대몽항쟁이 시작됐고, 1270년 개경 환도에 반발해 삼별초가 봉기했습니다. 이후 원 간섭기를 거쳐 1351년 즉위한 공민왕이 반원 자주 개혁을 추진했어요.'
+        },
+        {
+          type: 'sticky',
+          title: '공민왕 반원 개혁 4대 핵심 키워드',
+          items: [
+            '• 친원파 제거: 기철 등 숙청, {hl_y:정동행성 이문소 폐지}',
+            '• 영토 수복: {circle:쌍성총관부} 무력 공격하여 철령 이북 수복',
+            '• 관제 복구: 몽골풍 금지, 성균관 정비(신진사대부 성장)',
+            '• 내정 개혁: 신돈 등용 → {hl_p:전민변정도감} 설치!'
+          ],
+          speech: '공민왕은 사료 제시형으로 단골 출제됩니다. 정동행성 이문소 폐지, 쌍성총관부 무력 수복, 그리고 신돈을 등용한 전민변정도감 설치! 이 세 키워드가 보이면 무조건 공민왕을 고르시면 됩니다.'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: '1232년 강화도 천도부터 공민왕의 반원 자주 개혁까지 가로 타임라인으로 정리했습니다.' }
+      ],
+      quiz: [
+        { q: '삼별초의 항쟁은 1232년 강화도 천도 직후에 시작되었다.', a: 'X', exp: '삼별초 항쟁은 1270년 고려 정부의 개경 환도에 반발하며 시작되었습니다.' },
+        { q: '공민왕은 쌍성총관부를 공격하여 철령 이북의 땅을 수복하였다.', a: 'O', exp: '공민왕은 원나라가 쇠퇴하는 틈을 타 무력으로 쌍성총관부를 수복했습니다.' },
+        { q: '공민왕은 신돈을 등용해 전민변정도감을 설치하여 권문세족의 경제 기반을 약화시키려 했다.', a: 'O', exp: '불법으로 빼앗은 토지와 노비를 원래 주인과 양민으로 되돌려 주려 했습니다.' }
+      ]
+    },
+    {
+      id: 'sample_homework_1',
+      title: '기출 4지선다 소거법: 행정행위의 부관',
+      subject: '행정법총론',
+      mode: 'homework',
+      createdAt: '2026-11-26',
+      steps: [
+        {
+          type: 'choices',
+          title: '문제: 행정행위의 부관에 대한 설명으로 옳지 않은 것은?',
+          choices: [
+            { num: '①', text: '부담은 다른 부관과 달리 독립하여 행정쟁송의 대상이 된다.', status: 'x', note: '맞는 선지 (소거)' },
+            { num: '②', text: '기속행위에도 법률의 근거 없이 행정청 재량으로 부관을 붙일 수 있다.', status: 'o', note: '정답! 기속행위는 법률 근거 필수' },
+            { num: '③', text: '사후부관은 법률에 규정이 있거나, 미리 유보하거나, 상대방 동의 시 허용된다.', status: 'x', note: '맞는 선지 (소거)' },
+            { num: '④', text: '철회권이 유보된 경우라도 철회 시 신뢰보호원칙 등 일반원칙이 적용된다.', status: 'x', note: '맞는 선지 (소거)' }
+          ],
+          speech: '숙제 모드에서는 정답을 바로 찍지 않고 4지선다를 하나씩 소거해 볼게요! 1번, 부담은 독립된 행정처분이라 독립쟁송이 가능하니 옳은 지문이라 지웁니다. 3번 사후부관의 3가지 허용 요건도 맞고, 4번 철회권 유보 시에도 비례·신뢰보호원칙이 적용되니 맞아요. 자, 남은 2번을 보세요! 기속행위에는 법률의 근거가 있어야만 부관을 붙일 수 있어요. 따라서 2번이 틀린 지문, 정답입니다!'
+        },
+        {
+          type: 'sticky',
+          title: '부관 소거법 핵심 공식',
+          items: [
+            '• {hl_y:기속행위} + 법령 근거 없음 → 부관 불가 (붙여도 무효!)',
+            '• {circle:부담}만 유일하게 독립쟁송(O) · 독립취소(O)',
+            '• 사후부관 허용 3요건: {hl_p:[법·유·동]} (법률규정 · 유보 · 동의)'
+          ],
+          speech: '기속행위는 법령 근거 필수, 부담만 독립쟁송 가능, 사후부관은 법·유·동! 이 세 줄만 기억하면 부관 기출문제는 5초 컷입니다.'
+        }
+      ],
+      chatLog: [
+        { role: 'tutor', text: '행정행위의 부관 4지선다 기출문제를 선지별 소거법으로 해설했습니다.' }
+      ],
+      quiz: [
+        { q: '기속행위에는 법률의 명시적 근거가 없어도 공익상 필요하면 부관을 붙일 수 있다.', a: 'X', exp: '기속행위는 법률에 근거가 있는 경우에만 부관을 붙일 수 있습니다.' },
+        { q: '부관 중 "부담"은 그 자체로 독립하여 취소소송의 대상이 될 수 있다.', a: 'O', exp: '대법원 판례는 부담의 독립쟁송 가능성을 인정합니다.' },
+        { q: '철회권이 유보되어 있으면 행정청은 아무런 제한 없이 언제든 본 처분을 철회할 수 있다.', a: 'X', exp: '철회권이 유보되었더라도 공익상 필요나 비례원칙 등 철회 제한 법리가 적용됩니다.' }
+      ]
+    }
+  ];
+
+  /* ===== 4. Application State ===== */
+  var state = {
+    activeTab: 'lesson',
+    mode: 'topic',
+    subject: '행정법총론',
+    tutorId: safeGet('ahaboard_tutor', 'lulu'),
+    previewTutorId: safeGet('ahaboard_tutor', 'lulu'),
+    geminiKey: safeGet('ahaboard_gemini_key', ''),
+    openaiKey: safeGet('ahaboard_openai_key', ''),
+    openaiVoice: safeGet('ahaboard_openai_voice', 'nova'),
+    boards: safeGet('ahaboard_boards', null),
+    historyFilter: '전체',
+    historyQuery: '',
+    attachment: null,
+    /* Stage / Playback State */
+    currentBoard: null,
+    stageMode: 'lecture', // 'lecture' | 'review'
+    stepIndex: 0,
+    isPlaying: false,
+    speed: 1,
+    isMuted: false,
+    stepTimer: null,
+    subTimer: null,
+    currentAudio: null,
+    /* Pan & Zoom */
+    scale: 0.85,
+    panX: 20,
+    panY: 10,
+    isPanning: false,
+    panStartX: 0,
+    panStartY: 0,
+    /* Pen Layer */
+    penEnabled: false,
+    fingerDrawAllowed: false,
+    penColor: '#1B2336',
+    penSize: 3.2,
+    penEraser: false,
+    isDrawingStroke: false,
+    activePointerId: null,
+    /* Modal Context */
+    askMode: 'interrupt', // 'interrupt' | 'continue'
+    confirmCallback: null
+  };
+
+  if (!Array.isArray(state.boards) || state.boards.length === 0) {
+    state.boards = JSON.parse(JSON.stringify(SAMPLE_BOARDS));
+    safeSet('ahaboard_boards', state.boards);
+  }
+
+  /* ===== 5. DOM Helpers ===== */
+  function $(id) { return document.getElementById(id); }
+
+  function showToast(msg) {
+    var wrap = $('toastWrap');
+    var el = document.createElement('div');
+    el.className = 'toast-item';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2900);
+  }
+
+  function openConfirm(title, message, onOk) {
+    $('confirmTitle').textContent = title;
+    $('confirmMessage').textContent = message;
+    state.confirmCallback = onOk;
+    $('confirmModal').classList.remove('hidden');
+  }
+
+  function getTutor(id) {
+    for (var i = 0; i < TUTORS.length; i++) {
+      if (TUTORS[i].id === id) return TUTORS[i];
+    }
+    return TUTORS[0];
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatRichText(text) {
+    var safe = escapeHtml(text);
+    safe = safe.replace(/\{hl_y:([^}]+)\}/g, '<span class="hl-y">$1</span>');
+    safe = safe.replace(/\{hl_p:([^}]+)\}/g, '<span class="hl-p">$1</span>');
+    safe = safe.replace(/\{hl_g:([^}]+)\}/g, '<span class="hl-g">$1</span>');
+    safe = safe.replace(/\{circle:([^}]+)\}/g, function (_, inner) {
+      return '<span class="red-circle-wrap">' + inner +
+        '<svg class="red-circle-svg" viewBox="0 0 120 44" preserveAspectRatio="none">' +
+        '<ellipse class="red-circle-path" cx="60" cy="22" rx="56" ry="18"/>' +
+        '</svg></span>';
+    });
+    return safe;
+  }
+
+  /* ===== 6. Human-like Bilingual TTS (Korean + English Split + OpenAI Option) ===== */
+  var ttsRunId = 0;
+
+  function stopTTS() {
+    ttsRunId++;
+    if (state.currentAudio) {
+      try { state.currentAudio.pause(); } catch (e) {}
+      state.currentAudio = null;
+    }
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
+    clearTimeout(state.subTimer);
+  }
+
+  function splitBilingualSegments(text) {
+    var raw = String(text || '').trim();
+    if (!raw) return [];
+    var parts = [];
+    var regex = /([A-Za-z][A-Za-z0-9\s,'’\-.:;!?()\/]*[A-Za-z0-9.!?)]|[A-Za-z]{2,})/g;
+    var lastIdx = 0;
+    var m;
+    while ((m = regex.exec(raw)) !== null) {
+      if (m.index > lastIdx) {
+        var koChunk = raw.slice(lastIdx, m.index).trim();
+        if (koChunk) parts.push({ lang: 'ko-KR', text: koChunk });
+      }
+      var enChunk = m[0].trim();
+      if (enChunk) parts.push({ lang: 'en-US', text: enChunk });
+      lastIdx = regex.lastIndex;
+    }
+    if (lastIdx < raw.length) {
+      var tail = raw.slice(lastIdx).trim();
+      if (tail) parts.push({ lang: 'ko-KR', text: tail });
+    }
+    // Further split Korean chunks on punctuation for natural breathing pauses
+    var refined = [];
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (seg.lang === 'ko-KR') {
+        var subParts = seg.text.split(/([,.!?])\s*/);
+        var buf = '';
+        for (var j = 0; j < subParts.length; j++) {
+          var tok = subParts[j];
+          if (!tok) continue;
+          if (/^[,.!?]$/.test(tok)) {
+            buf += tok;
+            refined.push({
+              lang: 'ko-KR',
+              text: buf.trim(),
+              pauseMs: tok === ',' ? 160 : 300
+            });
+            buf = '';
+          } else {
+            buf += tok;
+          }
+        }
+        if (buf.trim()) refined.push({ lang: 'ko-KR', text: buf.trim(), pauseMs: 140 });
+      } else {
+        refined.push({ lang: 'en-US', text: seg.text, pauseMs: 150 });
+      }
+    }
+    return refined;
+  }
+
+  function pickVoice(langCode) {
+    try {
+      if (!('speechSynthesis' in window)) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var target = langCode.toLowerCase();
+      var exact = null;
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var vl = (v.lang || '').toLowerCase();
+        if (vl === target) {
+          if (/google|yuna|samantha|natural|neural|online/i.test(v.name)) return v;
+          if (!exact) exact = v;
+        }
+      }
+      if (exact) return exact;
+      var prefix = target.slice(0, 2);
+      for (var k = 0; k < voices.length; k++) {
+        if ((voices[k].lang || '').toLowerCase().indexOf(prefix) === 0) return voices[k];
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function speakText(fullText, onProgress, onDone) {
+    stopTTS();
+    var myRun = ttsRunId;
+    var cleanText = String(fullText || '').trim();
+    if (!cleanText) {
+      if (onDone) onDone();
+      return;
+    }
+
+    if (state.isMuted) {
+      simulateSilentRead(cleanText, myRun, onProgress, onDone);
+      return;
+    }
+
+    // Option A: OpenAI TTS API if key is set
+    if (state.openaiKey && state.openaiKey.trim().length > 10) {
+      speakWithOpenAI(cleanText, myRun, onProgress, onDone);
+      return;
+    }
+
+    // Option B: Web Speech API with Korean/English alternating voice + punctuation pauses
+    if (!('speechSynthesis' in window)) {
+      simulateSilentRead(cleanText, myRun, onProgress, onDone);
+      return;
+    }
+
+    var segments = splitBilingualSegments(cleanText);
+    if (segments.length === 0) {
+      if (onDone) onDone();
+      return;
+    }
+
+    var tutor = getTutor(state.tutorId);
+    var totalChars = cleanText.length;
+    var spokenChars = 0;
+    var idx = 0;
+
+    function nextSeg() {
+      if (myRun !== ttsRunId || !state.isPlaying) return;
+      if (idx >= segments.length) {
+        if (onProgress) onProgress(1);
+        if (onDone) onDone();
+        return;
+      }
+      var seg = segments[idx++];
+      var utter = new SpeechSynthesisUtterance(seg.text);
+      utter.lang = seg.lang;
+      var v = pickVoice(seg.lang);
+      if (v) utter.voice = v;
+      utter.rate = Math.min(2.2, (seg.lang === 'en-US' ? 0.96 : 1.03) * state.speed);
+      utter.pitch = seg.lang === 'en-US' ? 1.0 : tutor.pitch;
+
+      utter.onend = function () {
+        if (myRun !== ttsRunId) return;
+        spokenChars += seg.text.length + 1;
+        if (onProgress) onProgress(Math.min(1, spokenChars / totalChars));
+        var delay = Math.round((seg.pauseMs || 150) / state.speed);
+        state.subTimer = setTimeout(nextSeg, delay);
+      };
+      utter.onerror = function () {
+        if (myRun !== ttsRunId) return;
+        spokenChars += seg.text.length + 1;
+        if (onProgress) onProgress(Math.min(1, spokenChars / totalChars));
+        state.subTimer = setTimeout(nextSeg, 80);
+      };
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        simulateSilentRead(cleanText, myRun, onProgress, onDone);
+      }
+    }
+
+    nextSeg();
+  }
+
+  function speakWithOpenAI(text, myRun, onProgress, onDone) {
+    fetch('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + state.openaiKey.trim(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'tts-1',
+        voice: state.openaiVoice || 'nova',
+        input: text,
+        speed: state.speed
+      })
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('OpenAI TTS HTTP ' + res.status);
+      return res.blob();
+    })
+    .then(function (blob) {
+      if (myRun !== ttsRunId || !state.isPlaying) return;
+      var url = URL.createObjectURL(blob);
+      var audio = new Audio(url);
+      state.currentAudio = audio;
+      audio.playbackRate = 1.0;
+      audio.ontimeupdate = function () {
+        if (audio.duration > 0 && onProgress) {
+          onProgress(Math.min(1, audio.currentTime / audio.duration));
+        }
+      };
+      audio.onended = function () {
+        URL.revokeObjectURL(url);
+        if (myRun !== ttsRunId) return;
+        if (onProgress) onProgress(1);
+        if (onDone) onDone();
+      };
+      audio.onerror = function () {
+        URL.revokeObjectURL(url);
+        simulateSilentRead(text, myRun, onProgress, onDone);
+      };
+      audio.play().catch(function () {
+        simulateSilentRead(text, myRun, onProgress, onDone);
+      });
+    })
+    .catch(function () {
+      if (myRun !== ttsRunId) return;
+      // Fallback to silent or Web Speech if OpenAI fails
+      simulateSilentRead(text, myRun, onProgress, onDone);
+    });
+  }
+
+  function simulateSilentRead(text, myRun, onProgress, onDone) {
+    var totalMs = Math.max(2200, Math.min(7500, (text.length * 62) / state.speed));
+    var start = Date.now();
+    function tick() {
+      if (myRun !== ttsRunId || !state.isPlaying) return;
+      var ratio = Math.min(1, (Date.now() - start) / totalMs);
+      if (onProgress) onProgress(ratio);
+      if (ratio >= 1) {
+        if (onDone) onDone();
+      } else {
+        state.subTimer = setTimeout(tick, 90);
+      }
+    }
+    tick();
+  }
+
+  /* ===== 7. Render Home / History / Settings UI ===== */
+  function syncTutorUI() {
+    var t = getTutor(state.tutorId);
+    $('navTutorBtn').innerHTML = t.svg;
+    $('homeTutorAvatar').innerHTML = t.svg;
+    $('playerTutorBtn').innerHTML = t.svg;
+    $('reviewTutorBtn').innerHTML = t.svg;
+    $('greetingSub').textContent = t.name + ' · ' + t.tagline + ' (클릭해서 변경)';
+  }
+
+  function syncApiUI() {
+    $('geminiKeyInput').value = state.geminiKey || '';
+    $('openaiKeyInput').value = state.openaiKey || '';
+    $('openaiVoiceSelect').value = state.openaiVoice || 'nova';
+    var badge = $('navApiBadge');
+    if (state.geminiKey && state.geminiKey.trim().length > 10) {
+      badge.classList.add('connected');
+      $('navApiText').textContent = 'Gemini 연결됨';
+    } else {
+      badge.classList.remove('connected');
+      $('navApiText').textContent = 'API 키 필요';
+    }
+    $('storageStatusText').textContent = storageAvailable
+      ? '현재 브라우저 localStorage가 정상 작동 중입니다. 학습 보드와 API 키가 기기에 저장됩니다.'
+      : 'Google Sites 샌드박스 제한이 감지되어 자동으로 안전한 메모리 저장 모드로 전환되었습니다. (페이지 새로고침 전까지 모든 기능이 정상 작동합니다.)';
+  }
+
+  function modeLabel(m) {
+    if (m === 'exam') return '시험 대비';
+    if (m === 'homework') return '숙제';
+    return '주제';
+  }
+
+  function createBoardCardEl(board) {
+    var card = document.createElement('div');
+    card.className = 'board-card';
+    card.innerHTML =
+      '<span class="continue-pill">이어서 하기</span>' +
+      '<div class="board-card-title">' + escapeHtml(board.title) + '</div>' +
+      '<div class="board-card-foot">' +
+        '<div class="board-tags">' +
+          '<span class="subj-tag">' + escapeHtml(board.subject) + '</span>' +
+          '<span>' + escapeHtml(modeLabel(board.mode)) + '</span>' +
+        '</div>' +
+        '<button type="button" class="card-del-btn" title="보드 삭제">삭제</button>' +
+      '</div>';
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('.card-del-btn')) return;
+      openBoard(board, 'lecture');
+    });
+
+    card.querySelector('.card-del-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      openConfirm('보드 삭제', '"' + board.title + '" 보드를 기록에서 삭제할까요?', function () {
+        state.boards = state.boards.filter(function (b) { return b.id !== board.id; });
+        safeSet('ahaboard_boards', state.boards);
+        renderBoards();
+        showToast('보드를 삭제했어요.');
+      });
+    });
+
+    return card;
+  }
+
+  function renderBoards() {
+    var recentGrid = $('recentBoardsGrid');
+    recentGrid.innerHTML = '';
+    var recent = state.boards.slice(0, 6);
+    for (var i = 0; i < recent.length; i++) {
+      recentGrid.appendChild(createBoardCardEl(recent[i]));
+    }
+
+    var allGrid = $('allBoardsGrid');
+    allGrid.innerHTML = '';
+    var q = state.historyQuery.trim().toLowerCase();
+    var filtered = state.boards.filter(function (b) {
+      var okSubj = state.historyFilter === '전체' || b.subject === state.historyFilter;
+      var okQ = !q || b.title.toLowerCase().indexOf(q) !== -1 || b.subject.toLowerCase().indexOf(q) !== -1;
+      return okSubj && okQ;
+    });
+    $('historyCount').textContent = '총 ' + filtered.length + '개 보드';
+    if (filtered.length === 0) {
+      allGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--ink-muted);font-weight:600;">조건에 맞는 학습 보드가 없습니다.</div>';
+    } else {
+      for (var j = 0; j < filtered.length; j++) {
+        allGrid.appendChild(createBoardCardEl(filtered[j]));
+      }
+    }
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    var pills = document.querySelectorAll('.nav-pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', pills[i].getAttribute('data-tab') === tabName);
+    }
+    $('tab-lesson').classList.toggle('hidden', tabName !== 'lesson');
+    $('tab-history').classList.toggle('hidden', tabName !== 'history');
+    $('tab-settings').classList.toggle('hidden', tabName !== 'settings');
+    if (tabName === 'history') renderBoards();
+    if (tabName === 'settings') syncApiUI();
+  }
+
+  /* ===== 8. Gemini API & Local Fallback Generator ===== */
+  function getSubjectFrameGuide(subject, mode) {
+    if (mode === 'homework') {
+      return '숙제 모드(기출 4지선다 소거법): type="choices" 블록을 반드시 포함하여 ①②③④ 선지별 O/X 소거 해설과 함정 포인트를 설명하고, 마지막에 sticky 요약 노트를 추가하라.';
+    }
+    if (subject === '행정법총론') {
+      return '행정법총론 판서 프레임: 판례 쟁점(bullets) → 처분성/효력 인정 vs 부정 2단 비교표(table) → 핵심 결론 포스트잇(sticky).';
+    }
+    if (subject === '행정학개론') {
+      return '행정학개론 판서 프레임: 이론 2단 비교표(table) → 흐름도(flow) → 두문자 암기 공식 포스트잇(sticky).';
+    }
+    if (subject === '영어') {
+      return '영어 판서 프레임: 실제 영어 예문을 S/V/O/M으로 쪼갠 svo 블록(chunks: [{w,t}], translation) → 독해/문법 핵심 bullets → 어휘 sticky. speech에는 영어 예문 원문을 그대로 포함해 원어민 발음으로 읽히게 하라.';
+    }
+    if (subject === '국어') {
+      return '국어 판서 프레임: 개념 비교표(table) → 음운변동/문법 적용 과정 화살표 순서도(flow) → 자주 틀리는 함정 sticky.';
+    }
+    return '한국사 판서 프레임: 사건 순서 가로 타임라인(timeline, nodes: [{year, text}]) → 인과관계 순서도(flow) → 사료 키워드 포스트잇(sticky).';
+  }
+
+  function buildGeminiPrompt(question, subject, mode, isFollowUp, prevSummary) {
+    var tutor = getTutor(state.tutorId);
+    var frameGuide = getSubjectFrameGuide(subject, mode);
+    var promptText =
+      '당신은 대한민국 공무원 9급 일반행정 직렬 전문 AI 화이트보드 튜터입니다.\n' +
+      '페르소나: ' + tutor.persona + '\n' +
+      '과목: ' + subject + ' / 모드: ' + modeLabel(mode) + '\n' +
+      '판서 프레임 규칙: ' + frameGuide + '\n' +
+      (isFollowUp ? ('이전 수업 요약: ' + prevSummary + '\n사용자의 추가 질문에 대해 기존 보드에 이어 붙일 1~2개 단계만 생성하라.\n') : '3~4개 단계로 완성도 높은 화이트보드 강의를 구성하라.\n') +
+      '텍스트 강조 문법: 노란 형광펜은 {hl_y:단어}, 분홍 형광펜은 {hl_p:단어}, 초록 형광펜은 {hl_g:단어}, 빨간 동그라미 강조는 {circle:단어} 로 표기하라.\n' +
+      '반드시 순수 JSON 객체만 출력하고 마크다운 코드펜스나 부가 설명을 쓰지 마라.\n' +
+      'JSON 스키마:\n' +
+      '{\n' +
+      '  "title": "짧고 명확한 칠판 제목",\n' +
+      '  "steps": [\n' +
+      '    {"type":"bullets","title":"단계 제목","items":["항목1","항목2"],"speech":"자연스러운 구어체 음성 해설"},\n' +
+      '    {"type":"table","title":"비교표 제목","headers":["구분","A","B"],"rows":[["항목","내용1","내용2"]],"speech":"해설"},\n' +
+      '    {"type":"flow","title":"순서도 제목","nodes":["1단계","2단계","3단계"],"speech":"해설"},\n' +
+      '    {"type":"timeline","title":"연표 제목","nodes":[{"year":"1392","text":"사건"}],"speech":"해설"},\n' +
+      '    {"type":"svo","title":"구문 분석","chunks":[{"w":"The policy","t":"S"},{"w":"changed","t":"V"},{"w":"the system.","t":"O"}],"translation":"해석","speech":"영어 문장을 포함한 해설"},\n' +
+      '    {"type":"choices","title":"기출 선지 소거","choices":[{"num":"①","text":"선지","status":"x","note":"소거 이유"},{"num":"②","text":"선지","status":"o","note":"정답 이유"}],"speech":"해설"},\n' +
+      '    {"type":"sticky","title":"핵심 요약 포스트잇","items":["• 핵심1","• 핵심2"],"speech":"마무리 해설"}\n' +
+      '  ],\n' +
+      '  "quiz": [\n' +
+      '    {"q":"O/X 문제 1","a":"O","exp":"해설"},\n' +
+      '    {"q":"O/X 문제 2","a":"X","exp":"해설"},\n' +
+      '    {"q":"O/X 문제 3","a":"O","exp":"해설"}\n' +
+      '  ]\n' +
+      '}\n\n' +
+      '사용자 요청: ' + question;
+    return promptText;
+  }
+
+  function callGeminiAPI(promptText, attachment) {
+    var parts = [{ text: promptText }];
+    if (attachment && attachment.type === 'image' && attachment.base64) {
+      parts.push({
+        inlineData: {
+          mimeType: attachment.mimeType || 'image/jpeg',
+          data: attachment.base64
+        }
+      });
+    } else if (attachment && attachment.type === 'text' && attachment.text) {
+      parts[0].text += '\n\n[첨부 학습 자료]\n' + attachment.text.slice(0, 6000);
+    }
+
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiKey.trim());
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: parts }],
+        generationConfig: {
+          temperature: 0.45,
+          responseMimeType: 'application/json'
+        }
+      })
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Gemini API 오류 (HTTP ' + res.status + ')');
+      return res.json();
+    })
+    .then(function (data) {
+      var raw = data && data.candidates && data.candidates[0] &&
+                data.candidates[0].content && data.candidates[0].content.parts &&
+                data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if (!raw) throw new Error('응답 텍스트가 비어 있습니다.');
+      var cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      return JSON.parse(cleaned);
+    });
+  }
+
+  function generateFallbackBoard(question, subject, mode) {
+    // Try matching a sample board first if closely related
+    var q = question.toLowerCase();
+    for (var i = 0; i < SAMPLE_BOARDS.length; i++) {
+      var sb = SAMPLE_BOARDS[i];
+      if (sb.subject === subject && sb.mode === mode) {
+        if (q.indexOf('처분') !== -1 || q.indexOf('npm') !== -1 || q.indexOf('신공공') !== -1 ||
+            q.indexOf('s/v/o') !== -1 || q.indexOf('음운') !== -1 || q.indexOf('공민왕') !== -1 ||
+            q.indexOf('부관') !== -1) {
+          var clone = JSON.parse(JSON.stringify(sb));
+          clone.id = 'board_' + Date.now();
+          return clone;
+        }
+      }
+    }
+    var shortTitle = question.length > 28 ? question.slice(0, 28) + '…' : question;
+    return {
+      id: 'board_' + Date.now(),
+      title: '[' + subject + '] ' + shortTitle,
+      subject: subject,
+      mode: mode,
+      createdAt: new Date().toISOString().slice(0, 10),
+      steps: [
+        {
+          type: 'bullets',
+          title: '1. 핵심 출제 포인트 분석',
+          items: [
+            '질문 주제: {hl_y:' + shortTitle + '}',
+            '9급 일반행정 ' + subject + '에서는 {circle:개념 구분과 예외 판례}를 가장 많이 물어봐요.',
+            'API 설정 탭에 Gemini 키를 입력하면 이 질문에 대한 실시간 AI 맞춤 판서가 생성됩니다!'
+          ],
+          speech: '질문해 주신 ' + shortTitle + ' 주제를 칠판에 정리해 볼게요. 현재는 데모 모드로 기본 판서 프레임을 보여드리고 있어요. 상단 API 설정 탭에서 Gemini API 키를 입력하시면 어떤 기출문제나 필기 사진도 실시간으로 분석해 그려드립니다.'
+        },
+        {
+          type: 'flow',
+          title: '2. 9급 고득점 학습 순서도',
+          nodes: ['핵심 개념 이해', '빈출 비교표 암기', '기출 선지 소거법', 'O/X 3문제 최종 점검'],
+          speech: '9급 일반행정 과목은 개념 이해, 비교표 암기, 기출 소거법, O/X 점검의 4단계로 반복하면 회독 속도가 확 빨라집니다.'
+        },
+        {
+          type: 'sticky',
+          title: '합격 체크 포스트잇',
+          items: [
+            '• 과목: ' + subject + ' (' + modeLabel(mode) + ' 모드)',
+            '• 복습 화면에서 {hl_y:Apple Pencil 직접 필기}와 PNG 저장이 가능해요!',
+            '• 아래 [수업 복습] 버튼으로 O/X 퀴즈까지 꼭 풀어 보세요.'
+          ],
+          speech: '수업이 끝나면 전체 보드를 확대해서 애플펜슬로 직접 필기하거나 PNG 이미지로 저장해 단권화 노트로 활용해 보세요!'
+        }
+      ],
+      chatLog: [
+        { role: 'user', text: question },
+        { role: 'tutor', text: shortTitle + ' 주제에 대한 9급 ' + subject + ' 판서를 준비했습니다.' }
+      ],
+      quiz: [
+        { q: '이 화이트보드는 수업 종료 후 줌 확대·축소 및 Apple Pencil 직접 필기를 지원한다.', a: 'O', exp: '복습 화면 우측 상단 펜 버튼을 누르면 Apple Pencil로 직접 필기하고 손가락으로 스크롤할 수 있습니다.' },
+        { q: '영어 과목 설명 시 영어 문장도 한국어 발음으로만 읽힌다.', a: 'X', exp: '영어 단어와 문장은 영어 원어민 음성으로, 한국어 해설은 한국어 음성으로 자동 분리 교차 재생됩니다.' },
+        { q: 'API 설정 탭에 Gemini 키를 등록하면 gemini-2.5-flash 모델로 실시간 맞춤 판서를 생성할 수 있다.', a: 'O', exp: '텍스트 질문은 물론 문제 사진 첨부까지 실시간 분석합니다.' }
+      ]
+    };
+  }
+
+  /* ===== 9. Whiteboard Rendering & Sequential Animation ===== */
+  function buildDotCloud() {
+    var cloud = $('dotCloud');
+    cloud.innerHTML = '';
+    var colors = ['#FDE068', '#F472B6', '#60A5FA', '#34D399', '#A78BFA', '#FB923C'];
+    for (var i = 0; i < 30; i++) {
+      var sp = document.createElement('span');
+      sp.style.background = colors[i % colors.length];
+      sp.style.animationDelay = ((i % 7) * 0.16) + 's';
+      cloud.appendChild(sp);
+    }
+  }
+
+  function renderStepHtml(step) {
+    var html = '';
+    if (step.title) {
+      html += '<div class="wb-step-title">' + formatRichText(step.title) + '</div>';
+    }
+    if (step.type === 'bullets') {
+      html += '<ul class="wb-list">';
+      var items = step.items || [];
+      for (var i = 0; i < items.length; i++) {
+        html += '<li>' + formatRichText(items[i]) + '</li>';
+      }
+      html += '</ul>';
+    } else if (step.type === 'sticky') {
+      html = '<div class="wb-sticky">';
+      if (step.title) html += '<div class="wb-sticky-head">' + formatRichText(step.title) + '</div>';
+      var sitems = step.items || [];
+      for (var s = 0; s < sitems.length; s++) {
+        html += '<div>' + formatRichText(sitems[s]) + '</div>';
+      }
+      html += '</div>';
+    } else if (step.type === 'table') {
+      var headers = step.headers || [];
+      var rows = step.rows || [];
+      html += '<table class="wb-table"><thead><tr>';
+      for (var h = 0; h < headers.length; h++) {
+        html += '<th>' + formatRichText(headers[h]) + '</th>';
+      }
+      html += '</tr></thead><tbody>';
+      for (var r = 0; r < rows.length; r++) {
+        html += '<tr>';
+        for (var c = 0; c < rows[r].length; c++) {
+          html += '<td>' + formatRichText(rows[r][c]) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+    } else if (step.type === 'flow') {
+      html += '<div class="wb-flow">';
+      var nodes = step.nodes || [];
+      for (var f = 0; f < nodes.length; f++) {
+        if (f > 0) html += '<span class="wb-flow-arrow">→</span>';
+        html += '<div class="wb-flow-box' + (f === nodes.length - 1 ? ' accent' : '') + '">' + formatRichText(nodes[f]) + '</div>';
+      }
+      html += '</div>';
+    } else if (step.type === 'timeline') {
+      html += '<div class="wb-timeline">';
+      var tnodes = step.nodes || [];
+      for (var t = 0; t < tnodes.length; t++) {
+        html += '<div class="wb-tl-node"><div class="wb-tl-dot"></div>' +
+          '<div class="wb-tl-year">' + escapeHtml(tnodes[t].year) + '</div>' +
+          '<div class="wb-tl-text">' + formatRichText(tnodes[t].text) + '</div></div>';
+      }
+      html += '</div>';
+    } else if (step.type === 'svo') {
+      html += '<div class="wb-svo-sentence">';
+      var chunks = step.chunks || [];
+      for (var k = 0; k < chunks.length; k++) {
+        var tag = chunks[k].t || 'M';
+        html += '<span class="svo-chunk svo-' + escapeHtml(tag) + '">' +
+          '<span class="svo-word">' + escapeHtml(chunks[k].w) + '</span>' +
+          '<span class="svo-tag">' + escapeHtml(tag) + '</span></span>';
+      }
+      html += '</div>';
+      if (step.translation) {
+        html += '<div style="font-family:var(--font-hand);font-size:21px;color:var(--ink-muted);">해석: ' + formatRichText(step.translation) + '</div>';
+      }
+    } else if (step.type === 'choices') {
+      html += '<div class="wb-choices">';
+      var chs = step.choices || [];
+      for (var q = 0; q < chs.length; q++) {
+        var isOk = chs[q].status === 'o';
+        html += '<div class="wb-choice-item ' + (isOk ? 'correct' : 'wrong') + '">' +
+          '<span class="choice-badge ' + (isOk ? 'o' : 'x') + '">' + (isOk ? 'O 정답' : 'X 소거') + '</span>' +
+          '<div><div>' + escapeHtml(chs[q].num + ' ' + chs[q].text) + '</div>' +
+          (chs[q].note ? '<div style="font-size:17px;color:' + (isOk ? '#047857' : '#E11D48') + ';text-decoration:none;">↳ ' + escapeHtml(chs[q].note) + '</div>' : '') +
+          '</div></div>';
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function renderBoardWorld(board) {
+    var container = $('wbContent');
+    container.innerHTML = '';
+
+    var head = document.createElement('div');
+    head.className = 'wb-header-block';
+    head.innerHTML = '<div class="wb-main-title">' + escapeHtml(board.title) + '</div>';
+    container.appendChild(head);
+
+    for (var i = 0; i < board.steps.length; i++) {
+      var st = board.steps[i];
+      var el = document.createElement('div');
+      var isWide = st.type === 'timeline' || st.type === 'flow' || st.type === 'choices' || st.type === 'svo';
+      el.className = 'wb-step' + (isWide ? ' full-span' : '');
+      el.setAttribute('data-step-idx', i);
+      el.innerHTML = renderStepHtml(st);
+      container.appendChild(el);
+    }
+
+    clearPenCanvas();
+    renderChatDrawer(board);
+  }
+
+  function renderChatDrawer(board) {
+    var body = $('chatDrawerBody');
+    body.innerHTML = '';
+    var log = board.chatLog || [];
+    for (var i = 0; i < log.length; i++) {
+      var item = document.createElement('div');
+      item.className = 'chat-msg ' + (log[i].role === 'user' ? 'user' : 'tutor');
+      item.innerHTML =
+        '<div class="chat-msg-role">' + (log[i].role === 'user' ? '나' : getTutor(state.tutorId).shortName + ' 튜터') + '</div>' +
+        '<div class="chat-msg-text">' + escapeHtml(log[i].text) + '</div>';
+      body.appendChild(item);
+    }
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function moveLaserToStep(stepIdx) {
+    var el = $('wbContent').querySelector('[data-step-idx="' + stepIdx + '"]');
+    var laser = $('laserPointer');
+    if (!el) {
+      laser.classList.remove('active');
+      return;
+    }
+    var targetX = el.offsetLeft + Math.min(220, el.offsetWidth * 0.45);
+    var targetY = el.offsetTop + 26;
+    laser.style.left = targetX + 'px';
+    laser.style.top = targetY + 'px';
+    laser.classList.add('active');
+  }
+
+  function updateSubtitle(text, ratio) {
+    var full = String(text || '');
+    var splitAt = Math.floor(full.length * Math.max(0, Math.min(1, ratio)));
+    var subEl = $('liveSubtitle');
+    subEl.querySelector('.sub-spoken').textContent = full.slice(0, splitAt);
+    subEl.querySelector('.sub-rest').textContent = full.slice(splitAt);
+  }
+
+  function updatePlayButtonIcon() {
+    var svg = $('playIconSvg');
+    if (state.isPlaying) {
+      svg.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    } else {
+      svg.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+    }
+  }
+
+  function fitBoardTransform(forReview) {
+    var vw = $('boardViewport').clientWidth || window.innerWidth;
+    var baseScale = Math.min(1, Math.max(0.42, (vw - 32) / 1280));
+    state.scale = forReview ? Math.max(0.5, Math.min(0.92, baseScale)) : Math.max(0.55, Math.min(0.95, baseScale));
+    state.panX = Math.max(8, (vw - 1280 * state.scale) / 2);
+    state.panY = 8;
+    applyBoardTransform();
+  }
+
+  function applyBoardTransform() {
+    $('boardWorld').style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px) scale(' + state.scale + ')';
+    $('zoomLabel').textContent = Math.round(state.scale * 100) + '%';
+  }
+
+  function setStageMode(mode) {
+    state.stageMode = mode;
+    var isLecture = mode === 'lecture';
+
+    $('lectureTitlePill').classList.toggle('hidden', !isLecture);
+    $('stepCounterPill').classList.toggle('hidden', !isLecture);
+    $('closeStageBtn').classList.toggle('hidden', !isLecture);
+    $('playerDock').classList.toggle('hidden', !isLecture);
+
+    $('reviewZoomPill').classList.toggle('hidden', isLecture);
+    $('togglePenBtn').classList.toggle('hidden', isLecture);
+    $('downloadPngBtn').classList.toggle('hidden', isLecture);
+    $('reviewDock').classList.toggle('hidden', isLecture);
+    $('reviewLeftTools').classList.toggle('hidden', isLecture);
+
+    if (isLecture) {
+      setPenEnabled(false);
+      $('chatDrawer').classList.remove('open');
+      fitBoardTransform(false);
+    } else {
+      stopTTS();
+      clearTimeout(state.stepTimer);
+      state.isPlaying = false;
+      $('drawingIndicator').classList.add('hidden');
+      $('laserPointer').classList.remove('active');
+      // Reveal all steps in review mode
+      var steps = $('wbContent').querySelectorAll('.wb-step');
+      for (var i = 0; i < steps.length; i++) steps[i].classList.add('visible');
+      fitBoardTransform(true);
+    }
+  }
+
+  function openBoard(board, initialMode) {
+    state.currentBoard = board;
+    $('boardStage').classList.remove('hidden');
+    $('lectureTitleText').textContent = board.title;
+    $('stepSlider').max = Math.max(0, board.steps.length - 1);
+    renderBoardWorld(board);
+
+    if (initialMode === 'review') {
+      setStageMode('review');
+    } else {
+      setStageMode('lecture');
+      startLectureFromStep(0);
+    }
+  }
+
+  function revealStepsUpTo(idx) {
+    var nodes = $('wbContent').querySelectorAll('.wb-step');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle('visible', i <= idx);
+    }
+  }
+
+  function startLectureFromStep(idx) {
+    if (!state.currentBoard) return;
+    stopTTS();
+    clearTimeout(state.stepTimer);
+
+    var steps = state.currentBoard.steps;
+    if (idx >= steps.length) {
+      setStageMode('review');
+      showToast('수업이 완료되었어요! 복습과 O/X 퀴즈를 진행해 보세요.');
+      return;
+    }
+
+    state.stepIndex = idx;
+    state.isPlaying = true;
+    updatePlayButtonIcon();
+    $('stepSlider').value = idx;
+    $('stepCounterPill').textContent = '단계 ' + (idx + 1) + ' / ' + steps.length;
+
+    // Show previous steps immediately, animate current step with drawing indicator
+    revealStepsUpTo(idx - 1);
+    $('drawingIndicator').classList.remove('hidden');
+    var step = steps[idx];
+    updateSubtitle(step.speech || '', 0);
+
+    // Log speech to chat if not already logged
+    var hasLog = (state.currentBoard.chatLog || []).some(function (m) { return m.text === step.speech; });
+    if (step.speech && !hasLog) {
+      state.currentBoard.chatLog.push({ role: 'tutor', text: step.speech });
+      renderChatDrawer(state.currentBoard);
+    }
+
+    state.stepTimer = setTimeout(function () {
+      $('drawingIndicator').classList.add('hidden');
+      revealStepsUpTo(idx);
+      moveLaserToStep(idx);
+
+      // Gentle vertical pan so active step stays visible
+      var stepEl = $('wbContent').querySelector('[data-step-idx="' + idx + '"]');
+      if (stepEl) {
+        var desiredY = Math.min(10, -(stepEl.offsetTop * state.scale) + 110);
+        state.panY = desiredY;
+        applyBoardTransform();
+      }
+
+      speakText(
+        step.speech || '',
+        function (ratio) {
+          updateSubtitle(step.speech || '', ratio);
+        },
+        function () {
+          if (!state.isPlaying || state.stageMode !== 'lecture') return;
+          state.stepTimer = setTimeout(function () {
+            startLectureFromStep(idx + 1);
+          }, Math.round(650 / state.speed));
+        }
+      );
+    }, Math.round(780 / state.speed));
+  }
+
+  /* ===== 10. Pan/Zoom & Apple Pencil Annotation Layer ===== */
+  var penCanvas = $('penCanvas');
+  var penCtx = penCanvas.getContext('2d');
+
+  function clearPenCanvas() {
+    penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+  }
+
+  function setPenEnabled(flag) {
+    state.penEnabled = flag;
+    $('togglePenBtn').classList.toggle('active-tool', flag);
+    $('penToolbar').classList.toggle('hidden', !flag);
+    $('boardViewport').classList.toggle('draw-cursor', flag);
+    penCanvas.classList.toggle('pen-active', flag);
+  }
+
+  function getCanvasCoords(e) {
+    var rect = penCanvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (penCanvas.width / rect.width),
+      y: (e.clientY - rect.top) * (penCanvas.height / rect.height)
+    };
+  }
+
+  // Unified pointer handling: separates Apple Pencil ('pen') drawing from Finger ('touch') pan/scroll!
+  var viewport = $('boardViewport');
+
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button') || e.target.closest('input')) return;
+    var shouldDraw = state.penEnabled && (
+      e.pointerType === 'pen' ||
+      e.pointerType === 'mouse' ||
+      (e.pointerType === 'touch' && state.fingerDrawAllowed)
+    );
+
+    if (shouldDraw) {
+      state.isDrawingStroke = true;
+      state.activePointerId = e.pointerId;
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+      var pt = getCanvasCoords(e);
+      penCtx.beginPath();
+      penCtx.moveTo(pt.x, pt.y);
+      penCtx.lineCap = 'round';
+      penCtx.lineJoin = 'round';
+      if (state.penEraser) {
+        penCtx.globalCompositeOperation = 'destination-out';
+        penCtx.lineWidth = 24;
+      } else {
+        penCtx.globalCompositeOperation = 'source-over';
+        penCtx.strokeStyle = state.penColor;
+        var pressure = (e.pointerType === 'pen' && e.pressure > 0) ? (0.6 + e.pressure * 1.1) : 1;
+        penCtx.lineWidth = (state.penColor.indexOf('rgba') === 0 ? 16 : state.penSize) * pressure;
+      }
+      return;
+    }
+
+    // Otherwise pan/drag board smoothly (including finger scroll while Apple Pencil mode is ON)
+    state.isPanning = true;
+    state.activePointerId = e.pointerId;
+    state.panStartX = e.clientX - state.panX;
+    state.panStartY = e.clientY - state.panY;
+    try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  viewport.addEventListener('pointermove', function (e) {
+    if (state.isDrawingStroke && e.pointerId === state.activePointerId) {
+      var pt = getCanvasCoords(e);
+      penCtx.lineTo(pt.x, pt.y);
+      penCtx.stroke();
+      return;
+    }
+    if (state.isPanning && e.pointerId === state.activePointerId) {
+      state.panX = e.clientX - state.panStartX;
+      state.panY = e.clientY - state.panStartY;
+      applyBoardTransform();
+    }
+  });
+
+  function endPointer(e) {
+    if (state.isDrawingStroke && e.pointerId === state.activePointerId) {
+      state.isDrawingStroke = false;
+      penCtx.closePath();
+      penCtx.globalCompositeOperation = 'source-over';
+    }
+    if (state.isPanning && e.pointerId === state.activePointerId) {
+      state.isPanning = false;
+    }
+    state.activePointerId = null;
+  }
+
+  viewport.addEventListener('pointerup', endPointer);
+  viewport.addEventListener('pointercancel', endPointer);
+
+  viewport.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    if (e.ctrlKey || e.metaKey) {
+      var delta = e.deltaY < 0 ? 0.08 : -0.08;
+      state.scale = Math.max(0.4, Math.min(2.0, state.scale + delta));
+    } else {
+      state.panX -= e.deltaX;
+      state.panY -= e.deltaY;
+    }
+    applyBoardTransform();
+  }, { passive: false });
+
+  /* ===== 11. PNG Image Export (Zero External Library) ===== */
+  function exportBoardToPng() {
+    if (!state.currentBoard) return;
+    var board = state.currentBoard;
+    var canvas = document.createElement('canvas');
+    var W = 1280;
+    var H = Math.max(900, $('wbContent').scrollHeight + 160);
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+
+    // Cream dot-grid background
+    ctx.fillStyle = '#FFFDF7';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#E6DFCE';
+    for (var gx = 20; gx < W; gx += 24) {
+      for (var gy = 20; gy < H; gy += 24) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Header
+    ctx.fillStyle = '#FDE068';
+    ctx.fillRect(56, 78, Math.min(W - 112, board.title.length * 26 + 30), 14);
+    ctx.fillStyle = '#1B2336';
+    ctx.font = 'bold 34px "Gaegu", "Noto Sans KR", sans-serif';
+    ctx.fillText(board.title, 56, 82);
+
+    ctx.font = 'bold 16px "Noto Sans KR", sans-serif';
+    ctx.fillStyle = '#667085';
+    ctx.fillText('ahaboard 9급 일반행정 · ' + board.subject + ' (' + modeLabel(board.mode) + ')', 56, 114);
+
+    // Draw step text summaries cleanly
+    var y = 160;
+    function stripTags(s) {
+      return String(s || '').replace(/\{(?:hl_y|hl_p|hl_g|circle):([^}]+)\}/g, '$1');
+    }
+    function wrapLines(text, maxW, font) {
+      ctx.font = font;
+      var chars = text.split('');
+      var lines = [];
+      var line = '';
+      for (var c = 0; c < chars.length; c++) {
+        if (ctx.measureText(line + chars[c]).width > maxW && line) {
+          lines.push(line);
+          line = chars[c];
+        } else {
+          line += chars[c];
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    for (var i = 0; i < board.steps.length; i++) {
+      var st = board.steps[i];
+      if (st.type === 'sticky') {
+        ctx.fillStyle = '#FEF3C7';
+        ctx.strokeStyle = '#1B2336';
+        ctx.lineWidth = 2;
+        var boxH = 54 + (st.items ? st.items.length * 32 : 40);
+        ctx.fillRect(56, y - 24, W - 112, boxH);
+        ctx.strokeRect(56, y - 24, W - 112, boxH);
+      }
+      ctx.fillStyle = '#1B2336';
+      ctx.font = 'bold 24px "Gaegu", "Noto Sans KR", sans-serif';
+      ctx.fillText(stripTags(st.title || ''), 72, y + 4);
+      y += 34;
+
+      var linesToDraw = [];
+      if (st.items) {
+        for (var a = 0; a < st.items.length; a++) linesToDraw.push('• ' + stripTags(st.items[a]));
+      } else if (st.rows) {
+        if (st.headers) linesToDraw.push('[ ' + st.headers.join('  |  ') + ' ]');
+        for (var r = 0; r < st.rows.length; r++) linesToDraw.push('• ' + st.rows[r].map(stripTags).join('  |  '));
+      } else if (st.nodes) {
+        if (typeof st.nodes[0] === 'string') {
+          linesToDraw.push(st.nodes.map(stripTags).join('  →  '));
+        } else {
+          for (var n = 0; n < st.nodes.length; n++) linesToDraw.push('[' + st.nodes[n].year + '] ' + stripTags(st.nodes[n].text));
+        }
+      } else if (st.chunks) {
+        linesToDraw.push(st.chunks.map(function (ch) { return ch.w + '(' + ch.t + ')'; }).join('  '));
+        if (st.translation) linesToDraw.push('해석: ' + stripTags(st.translation));
+      } else if (st.choices) {
+        for (var q = 0; q < st.choices.length; q++) {
+          var cItem = st.choices[q];
+          linesToDraw.push((cItem.status === 'o' ? '[정답 O] ' : '[소거 X] ') + cItem.num + ' ' + cItem.text + ' — ' + (cItem.note || ''));
+        }
+      }
+
+      ctx.fillStyle = '#2A334A';
+      for (var l = 0; l < linesToDraw.length; l++) {
+        var wrapped = wrapLines(linesToDraw[l], W - 150, '21px "Gaegu", "Noto Sans KR", sans-serif');
+        for (var w = 0; w < wrapped.length; w++) {
+          ctx.fillText(wrapped[w], 76, y);
+          y += 29;
+        }
+      }
+      y += 28;
+    }
+
+    // Composite user's Apple Pencil / Pen handwriting layer on top!
+    ctx.drawImage(penCanvas, 0, 0);
+
+    try {
+      var link = document.createElement('a');
+      link.download = 'ahaboard_' + board.subject + '_' + Date.now() + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('화이트보드 PNG 이미지를 저장했어요!');
+    } catch (e) {
+      showToast('이미지 다운로드를 지원하지 않는 환경입니다.');
+    }
+  }
+
+  /* ===== 12. Quiz Modal ===== */
+  function openQuizModal() {
+    if (!state.currentBoard) return;
+    var quiz = state.currentBoard.quiz || [];
+    if (quiz.length === 0) {
+      showToast('이 보드에는 등록된 O/X 퀴즈가 없습니다.');
+      return;
+    }
+    var container = $('quizContainer');
+    container.innerHTML = '';
+    $('quizScoreBox').classList.add('hidden');
+    var answered = {};
+
+    for (var i = 0; i < quiz.length; i++) {
+      (function (idx, item) {
+        var card = document.createElement('div');
+        card.className = 'quiz-q-card';
+        card.innerHTML =
+          '<div style="font-weight:700;font-size:14.5px;">Q' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' +
+          '<div class="quiz-ox-row">' +
+            '<button type="button" class="ox-btn" data-val="O">O</button>' +
+            '<button type="button" class="ox-btn" data-val="X">X</button>' +
+          '</div>' +
+          '<div class="quiz-exp hidden"></div>';
+
+        var btns = card.querySelectorAll('.ox-btn');
+        var expEl = card.querySelector('.quiz-exp');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            if (answered[idx] !== undefined) return;
+            var pick = this.getAttribute('data-val');
+            var ok = pick === item.a;
+            answered[idx] = ok;
+            this.classList.add(ok ? 'picked-ok' : 'picked-no');
+            expEl.textContent = (ok ? '정답이에요! ' : '아쉬워요! 정답은 ' + item.a + '입니다. ') + item.exp;
+            expEl.classList.remove('hidden');
+
+            var keys = Object.keys(answered);
+            if (keys.length === quiz.length) {
+              var score = 0;
+              for (var k = 0; k < keys.length; k++) if (answered[keys[k]]) score++;
+              $('quizScoreBox').textContent = '복습 결과: ' + quiz.length + '문제 중 ' + score + '문제 정답! ' + (score === quiz.length ? '완벽해요!' : '틀린 해설을 한 번 더 확인해 보세요.');
+              $('quizScoreBox').classList.remove('hidden');
+            }
+          });
+        }
+        container.appendChild(card);
+      })(i, quiz[i]);
+    }
+    $('quizModal').classList.remove('hidden');
+  }
+
+  /* ===== 13. Tutor Selector Modal ===== */
+  function openTutorModal() {
+    state.previewTutorId = state.tutorId;
+    renderTutorModal();
+    $('tutorModal').classList.remove('hidden');
+  }
+
+  function renderTutorModal() {
+    var list = $('tutorOptionList');
+    list.innerHTML = '';
+    for (var i = 0; i < TUTORS.length; i++) {
+      (function (t) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tutor-option' + (t.id === state.previewTutorId ? ' selected' : '');
+        btn.innerHTML =
+          '<span class="tutor-mini-avatar">' + t.svg + '</span>' +
+          '<span>' + escapeHtml(t.shortName) + '</span>' +
+          (t.id === state.tutorId ? '<span style="margin-left:auto;font-size:12px;">✓</span>' : '');
+        btn.addEventListener('click', function () {
+          state.previewTutorId = t.id;
+          renderTutorModal();
+        });
+        list.appendChild(btn);
+      })(TUTORS[i]);
+    }
+    var cur = getTutor(state.previewTutorId);
+    $('tutorPreviewAvatar').innerHTML = cur.svg;
+    $('tutorPreviewName').textContent = cur.name;
+    $('tutorPreviewTag').textContent = cur.tagline;
+    $('tutorPreviewDesc').textContent = cur.desc;
+    $('confirmTutorBtn').textContent = (cur.id === state.tutorId) ? '현재 선택된 튜터' : cur.shortName + ' 튜터로 변경';
+  }
+
+  /* ===== 14. Start New Lesson & Follow-Up Question ===== */
+  var pendingActionAfterApi = null;
+
+  function requireGeminiKey(onReady) {
+    if (state.geminiKey && state.geminiKey.trim().length > 10) {
+      onReady();
+      return;
+    }
+    pendingActionAfterApi = onReady;
+    $('quickGeminiKeyInput').value = '';
+    $('apiPromptModal').classList.remove('hidden');
+    $('quickGeminiKeyInput').focus();
+  }
+
+  function handleStartLesson() {
+    var q = $('promptInput').value.trim();
+    if (!q && !state.attachment) {
+      showToast('질문을 입력하거나 문제 이미지를 첨부해 주세요!');
+      return;
+    }
+    requireGeminiKey(function () {
+      var questionText = q || '첨부한 ' + state.subject + ' 자료를 핵심 판서로 설명해 줘';
+      var btn = $('startLessonBtn');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'AI 칠판 생성 중...';
+
+      var promptText = buildGeminiPrompt(questionText, state.subject, state.mode, false, '');
+      callGeminiAPI(promptText, state.attachment)
+        .then(function (parsed) {
+          var newBoard = {
+            id: 'board_' + Date.now(),
+            title: parsed.title || ('[' + state.subject + '] ' + questionText.slice(0, 24)),
+            subject: state.subject,
+            mode: state.mode,
+            createdAt: new Date().toISOString().slice(0, 10),
+            steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps : generateFallbackBoard(questionText, state.subject, state.mode).steps,
+            chatLog: [{ role: 'user', text: questionText }],
+            quiz: Array.isArray(parsed.quiz) ? parsed.quiz : []
+          };
+          state.boards.unshift(newBoard);
+          safeSet('ahaboard_boards', state.boards);
+          renderBoards();
+          clearAttachment();
+          $('promptInput').value = '';
+          openBoard(newBoard, 'lecture');
+        })
+        .catch(function (err) {
+          showToast('Gemini API 호출에 실패했어요. API 키와 네트워크를 확인해 주세요. (' + err.message + ')');
+        })
+        .finally(function () {
+          btn.disabled = false;
+          btn.querySelector('span').textContent = '시작';
+        });
+    });
+  }
+
+  function handleFollowUpSubmit() {
+    var q = $('askModalInput').value.trim();
+    if (!q || !state.currentBoard) {
+      showToast('질문 내용을 입력해 주세요.');
+      return;
+    }
+    var submitBtn = $('submitAskBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '답변 생성 중...';
+
+    var board = state.currentBoard;
+    board.chatLog.push({ role: 'user', text: q });
+    renderChatDrawer(board);
+
+    function appendStepsAndPlay(newSteps) {
+      var startIdx = board.steps.length;
+      for (var i = 0; i < newSteps.length; i++) {
+        board.steps.push(newSteps[i]);
+      }
+      safeSet('ahaboard_boards', state.boards);
+      $('askModal').classList.add('hidden');
+      $('askModalInput').value = '';
+      renderBoardWorld(board);
+      $('stepSlider').max = Math.max(0, board.steps.length - 1);
+      setStageMode('lecture');
+      startLectureFromStep(startIdx);
+    }
+
+    requireGeminiKey(function () {
+      var prevSum = board.title + ' / ' + board.steps.map(function (s) { return s.title; }).join(', ');
+      var promptText = buildGeminiPrompt(q, board.subject, board.mode, true, prevSum);
+      callGeminiAPI(promptText, null)
+        .then(function (parsed) {
+          var steps = Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps : [{
+            type: 'sticky',
+            title: '추가 질문 답변: ' + q.slice(0, 18),
+            items: ['• 질문하신 핵심 포인트에 대한 보충 정리입니다.'],
+            speech: '좋은 질문이에요! ' + q + '에 대해 바로 칠판에 보충 설명을 적어 드릴게요.'
+          }];
+          appendStepsAndPlay(steps);
+        })
+        .catch(function (err) {
+          showToast('추가 질문 생성 실패: ' + err.message);
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '튜터에게 물어보기';
+        });
+    });
+    if (!state.geminiKey || state.geminiKey.trim().length <= 10) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '튜터에게 물어보기';
+    }
+  }
+
+  /* ===== 15. File / Image Attachment ===== */
+  function clearAttachment() {
+    state.attachment = null;
+    $('fileInput').value = '';
+    $('attachmentBar').innerHTML = '';
+    $('attachmentBar').classList.add('hidden');
+  }
+
+  $('attachBtn').addEventListener('click', function () {
+    $('fileInput').click();
+  });
+
+  $('fileInput').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    if (file.type.indexOf('image/') === 0) {
+      reader.onload = function (ev) {
+        var dataUrl = ev.target.result;
+        var base64 = dataUrl.split(',')[1];
+        state.attachment = { type: 'image', name: file.name, mimeType: file.type, base64: base64, preview: dataUrl };
+        $('attachmentBar').innerHTML =
+          '<span class="attach-chip"><img src="' + dataUrl + '" alt="첨부">' +
+          '<span>' + escapeHtml(file.name) + '</span>' +
+          '<button type="button" class="attach-remove" id="rmAttachBtn">✕</button></span>';
+        $('attachmentBar').classList.remove('hidden');
+        $('rmAttachBtn').addEventListener('click', clearAttachment);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      reader.onload = function (ev) {
+        state.attachment = { type: 'text', name: file.name, text: ev.target.result || '' };
+        $('attachmentBar').innerHTML =
+          '<span class="attach-chip">📄 <span>' + escapeHtml(file.name) + '</span>' +
+          '<button type="button" class="attach-remove" id="rmAttachBtn">✕</button></span>';
+        $('attachmentBar').classList.remove('hidden');
+        $('rmAttachBtn').addEventListener('click', clearAttachment);
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  /* ===== 16. Event Bindings ===== */
+  // Nav tabs
+  var navPills = document.querySelectorAll('.nav-pill');
+  for (var np = 0; np < navPills.length; np++) {
+    navPills[np].addEventListener('click', function () {
+      switchTab(this.getAttribute('data-tab'));
+    });
+  }
+  $('brandHomeBtn').addEventListener('click', function () { switchTab('lesson'); });
+  $('goAllHistoryBtn').addEventListener('click', function () { switchTab('history'); });
+  $('navApiBadge').addEventListener('click', function () { switchTab('settings'); });
+  $('navExportBtn').addEventListener('click', function () { switchTab('settings'); });
+
+  $('saveQuickApiBtn').addEventListener('click', function () {
+    var k = $('quickGeminiKeyInput').value.trim();
+    if (k.length <= 10) {
+      showToast('올바른 Gemini API 키(AIza...)를 입력해 주세요.');
+      return;
+    }
+    state.geminiKey = k;
+    safeSet('ahaboard_gemini_key', k);
+    syncApiUI();
+    $('apiPromptModal').classList.add('hidden');
+    showToast('Gemini API 키가 연결되었어요!');
+    if (typeof pendingActionAfterApi === 'function') {
+      var fn = pendingActionAfterApi;
+      pendingActionAfterApi = null;
+      fn();
+    }
+  });
+
+  function buildCleanGoogleSitesHtml() {
+    var clone = document.documentElement.cloneNode(true);
+    // Reset transient UI state so exported HTML opens cleanly on Home tab
+    var stage = clone.querySelector('#boardStage');
+    if (stage) stage.classList.add('hidden');
+    var modals = clone.querySelectorAll('.modal-backdrop');
+    for (var i = 0; i < modals.length; i++) modals[i].classList.add('hidden');
+    var toastWrap = clone.querySelector('#toastWrap');
+    if (toastWrap) toastWrap.innerHTML = '';
+    var tabLesson = clone.querySelector('#tab-lesson');
+    var tabHist = clone.querySelector('#tab-history');
+    var tabSet = clone.querySelector('#tab-settings');
+    if (tabLesson) tabLesson.classList.remove('hidden');
+    if (tabHist) tabHist.classList.add('hidden');
+    if (tabSet) tabSet.classList.add('hidden');
+    var pills = clone.querySelectorAll('.nav-pill');
+    for (var p = 0; p < pills.length; p++) {
+      pills[p].classList.toggle('active', pills[p].getAttribute('data-tab') === 'lesson');
+    }
+    var inputs = clone.querySelectorAll('input[type="password"]');
+    for (var ip = 0; ip < inputs.length; ip++) inputs[ip].setAttribute('value', '');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return fallbackCopyText(text);
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  $('copySiteHtmlBtn').addEventListener('click', function () {
+    var code = buildCleanGoogleSitesHtml();
+    copyTextSafe(code)
+      .then(function () {
+        showToast('Google 사이트용 HTML 전체 코드를 복사했어요! sites.google.com에 바로 붙여넣으세요.');
+      })
+      .catch(function () {
+        showToast('클립보드 복사가 제한되어 파일 다운로드를 이용해 주세요.');
+      });
+  });
+
+  $('downloadSiteHtmlBtn').addEventListener('click', function () {
+    try {
+      var code = buildCleanGoogleSitesHtml();
+      var blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast('Google 사이트용 단일 HTML 파일을 저장했어요!');
+    } catch (e) {
+      showToast('파일 저장에 실패했어요: ' + e.message);
+    }
+  });
+
+  $('exportBackupBtn').addEventListener('click', function () {
+    try {
+      var payload = JSON.stringify({ boards: state.boards, tutorId: state.tutorId }, null, 2);
+      var blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ahaboard_9grade_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast('학습 보드 기록을 JSON으로 백업했어요.');
+    } catch (e) {
+      showToast('백업 저장 실패: ' + e.message);
+    }
+  });
+
+  $('importBackupBtn').addEventListener('click', function () {
+    $('importBackupInput').click();
+  });
+
+  $('importBackupInput').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) {
+      try {
+        var obj = JSON.parse(ev.target.result);
+        if (Array.isArray(obj.boards)) {
+          state.boards = obj.boards;
+          safeSet('ahaboard_boards', state.boards);
+          if (obj.tutorId) {
+            state.tutorId = obj.tutorId;
+            safeSet('ahaboard_tutor', state.tutorId);
+            syncTutorUI();
+          }
+          renderBoards();
+          showToast('학습 보드 ' + state.boards.length + '개를 복원했어요!');
+        } else {
+          showToast('올바른 백업 파일이 아닙니다.');
+        }
+      } catch (err) {
+        showToast('백업 파일을 읽을 수 없어요.');
+      }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  });
+
+  // Tutor modal triggers
+  $('navTutorBtn').addEventListener('click', openTutorModal);
+  $('greetingBanner').addEventListener('click', openTutorModal);
+  $('playerTutorBtn').addEventListener('click', openTutorModal);
+  $('reviewTutorBtn').addEventListener('click', openTutorModal);
+
+  $('confirmTutorBtn').addEventListener('click', function () {
+    state.tutorId = state.previewTutorId;
+    safeSet('ahaboard_tutor', state.tutorId);
+    syncTutorUI();
+    $('tutorModal').classList.add('hidden');
+    showToast(getTutor(state.tutorId).name + ' 튜터로 변경했어요!');
+  });
+
+  // Mode cards
+  var modePlaceholders = {
+    topic: "어떤 9급 일반행정 주제를 배워볼까요? (예: '행정법 처분성 인정·부정 빈출 판례 정리해 줘')",
+    exam: "시험 대비로 압축 정리할 범위를 알려 주세요! (예: '신공공관리론 vs 뉴거버넌스 비교표와 두문자', '고려 공민왕 연표')",
+    homework: "막히는 4지선다 기출문제를 붙여넣거나 사진을 올려 주세요! 선지별 소거법으로 해설해 드려요."
+  };
+  var modeCards = document.querySelectorAll('.mode-card');
+  for (var mc = 0; mc < modeCards.length; mc++) {
+    modeCards[mc].addEventListener('click', function () {
+      state.mode = this.getAttribute('data-mode');
+      for (var k = 0; k < modeCards.length; k++) {
+        modeCards[k].classList.toggle('active', modeCards[k] === this);
+      }
+      $('promptInput').placeholder = modePlaceholders[state.mode];
+    });
+  }
+
+  $('subjectSelect').addEventListener('change', function () {
+    state.subject = this.value;
+  });
+
+  $('startLessonBtn').addEventListener('click', handleStartLesson);
+
+  // Quick prompt chips
+  var quickChips = document.querySelectorAll('.quick-chip');
+  for (var qc = 0; qc < quickChips.length; qc++) {
+    quickChips[qc].addEventListener('click', function () {
+      state.subject = this.getAttribute('data-subj');
+      state.mode = this.getAttribute('data-mode');
+      $('subjectSelect').value = state.subject;
+      for (var k = 0; k < modeCards.length; k++) {
+        modeCards[k].classList.toggle('active', modeCards[k].getAttribute('data-mode') === state.mode);
+      }
+      $('promptInput').value = this.getAttribute('data-q');
+      if (state.geminiKey && state.geminiKey.trim().length > 10) {
+        handleStartLesson();
+      } else {
+        var matched = null;
+        for (var m = 0; m < SAMPLE_BOARDS.length; m++) {
+          if (SAMPLE_BOARDS[m].subject === state.subject && SAMPLE_BOARDS[m].mode === state.mode) {
+            matched = SAMPLE_BOARDS[m];
+            break;
+          }
+        }
+        if (matched) openBoard(matched, 'lecture');
+        else handleStartLesson();
+      }
+    });
+  }
+
+  // History filter & search
+  var filterBtns = document.querySelectorAll('.filter-pill');
+  for (var fb = 0; fb < filterBtns.length; fb++) {
+    filterBtns[fb].addEventListener('click', function () {
+      state.historyFilter = this.getAttribute('data-filter');
+      for (var k = 0; k < filterBtns.length; k++) {
+        filterBtns[k].classList.toggle('active', filterBtns[k] === this);
+      }
+      renderBoards();
+    });
+  }
+  $('historySearch').addEventListener('input', function () {
+    state.historyQuery = this.value;
+    renderBoards();
+  });
+
+  // Settings actions
+  $('saveApiBtn').addEventListener('click', function () {
+    state.geminiKey = $('geminiKeyInput').value.trim();
+    safeSet('ahaboard_gemini_key', state.geminiKey);
+    syncApiUI();
+    showToast('Gemini API 설정을 저장했어요.');
+  });
+
+  $('testGeminiBtn').addEventListener('click', function () {
+    var key = $('geminiKeyInput').value.trim();
+    if (!key) {
+      showToast('먼저 Gemini API 키를 입력해 주세요.');
+      return;
+    }
+    state.geminiKey = key;
+    safeSet('ahaboard_gemini_key', key);
+    showToast('Gemini 연결을 확인하는 중...');
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: '한 단어로 OK라고만 답해줘.' }] }] })
+    })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      syncApiUI();
+      showToast('Gemini 2.5 Flash 연결 성공!');
+    })
+    .catch(function (e) {
+      showToast('연결 실패: API 키를 확인해 주세요 (' + e.message + ')');
+    });
+  });
+
+  $('saveTtsBtn').addEventListener('click', function () {
+    state.openaiKey = $('openaiKeyInput').value.trim();
+    state.openaiVoice = $('openaiVoiceSelect').value;
+    safeSet('ahaboard_openai_key', state.openaiKey);
+    safeSet('ahaboard_openai_voice', state.openaiVoice);
+    showToast('TTS 음성 설정을 저장했어요.');
+  });
+
+  $('testTtsBtn').addEventListener('click', function () {
+    state.isPlaying = true;
+    state.isMuted = false;
+    speakText('안녕하세요! 영어 문장 However, moderate stress enhances performance. 처럼 한국어와 영어가 자연스럽게 교차 재생됩니다.', null, function () {
+      state.isPlaying = false;
+    });
+    showToast('한/영 교차 발음을 재생 중입니다.');
+  });
+
+  $('resetSampleBtn').addEventListener('click', function () {
+    state.boards = JSON.parse(JSON.stringify(SAMPLE_BOARDS));
+    safeSet('ahaboard_boards', state.boards);
+    renderBoards();
+    showToast('기본 5과목 샘플 보드를 복원했어요.');
+  });
+
+  // Stage controls
+  function closeStageToHome() {
+    stopTTS();
+    clearTimeout(state.stepTimer);
+    state.isPlaying = false;
+    $('boardStage').classList.add('hidden');
+    $('chatDrawer').classList.remove('open');
+  }
+
+  $('stageBackBtn').addEventListener('click', closeStageToHome);
+  $('closeStageBtn').addEventListener('click', function () {
+    setStageMode('review');
+  });
+  $('endReviewBtn').addEventListener('click', closeStageToHome);
+
+  $('playPauseBtn').addEventListener('click', function () {
+    if (state.isPlaying) {
+      state.isPlaying = false;
+      stopTTS();
+      clearTimeout(state.stepTimer);
+      updatePlayButtonIcon();
+    } else {
+      startLectureFromStep(state.stepIndex);
+    }
+  });
+
+  $('stepSlider').addEventListener('input', function () {
+    var idx = parseInt(this.value, 10) || 0;
+    startLectureFromStep(idx);
+  });
+
+  var speedBtns = document.querySelectorAll('.speed-btn');
+  for (var sb = 0; sb < speedBtns.length; sb++) {
+    speedBtns[sb].addEventListener('click', function () {
+      state.speed = parseFloat(this.getAttribute('data-speed')) || 1;
+      for (var k = 0; k < speedBtns.length; k++) {
+        speedBtns[k].classList.toggle('active', speedBtns[k] === this);
+      }
+      showToast('재생 배속: ' + state.speed + 'x');
+    });
+  }
+
+  $('muteBtn').addEventListener('click', function () {
+    state.isMuted = !state.isMuted;
+    $('muteIconSvg').innerHTML = state.isMuted
+      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+    if (state.isMuted) stopTTS();
+    showToast(state.isMuted ? '음소거 켜짐 (자막으로 진행)' : '음성 해설 켜짐');
+  });
+
+  $('askNowBtn').addEventListener('click', function () {
+    state.isPlaying = false;
+    stopTTS();
+    clearTimeout(state.stepTimer);
+    updatePlayButtonIcon();
+    state.askMode = 'interrupt';
+    $('askModalTitle').textContent = '잠깐만요, 질문 있어요!';
+    $('askModalSub').textContent = '수업을 잠시 멈췄어요. 궁금한 점을 입력하면 칠판에 바로 보충 설명을 그려드려요.';
+    $('askModal').classList.remove('hidden');
+    $('askModalInput').focus();
+  });
+
+  $('continueLessonBtn').addEventListener('click', function () {
+    state.askMode = 'continue';
+    $('askModalTitle').textContent = '수업 이어서 하기';
+    $('askModalSub').textContent = '이 보드에서 더 깊이 배우고 싶은 판례·기출·예시를 입력해 주세요.';
+    $('askModal').classList.remove('hidden');
+    $('askModalInput').focus();
+  });
+
+  $('submitAskBtn').addEventListener('click', handleFollowUpSubmit);
+
+  // Review buttons
+  $('replayLessonBtn').addEventListener('click', function () {
+    setStageMode('lecture');
+    startLectureFromStep(0);
+  });
+
+  $('openQuizBtn').addEventListener('click', openQuizModal);
+
+  $('openChatDrawerBtn').addEventListener('click', function () {
+    $('chatDrawer').classList.toggle('open');
+  });
+  $('closeChatDrawerBtn').addEventListener('click', function () {
+    $('chatDrawer').classList.remove('open');
+  });
+
+  // Zoom controls
+  $('zoomInBtn').addEventListener('click', function () {
+    state.scale = Math.min(2.0, state.scale + 0.15);
+    applyBoardTransform();
+  });
+  $('zoomOutBtn').addEventListener('click', function () {
+    state.scale = Math.max(0.4, state.scale - 0.15);
+    applyBoardTransform();
+  });
+  $('zoomResetBtn').addEventListener('click', function () {
+    fitBoardTransform(true);
+  });
+
+  // Pen controls
+  $('togglePenBtn').addEventListener('click', function () {
+    setPenEnabled(!state.penEnabled);
+    if (state.penEnabled) {
+      showToast('직접 필기 모드 ON (Apple Pencil: 필기 / 손가락: 화면 이동)');
+    }
+  });
+
+  var swatches = document.querySelectorAll('.pen-swatch');
+  for (var sw = 0; sw < swatches.length; sw++) {
+    swatches[sw].addEventListener('click', function () {
+      state.penEraser = false;
+      $('penEraserBtn').classList.remove('active');
+      state.penColor = this.getAttribute('data-color');
+      for (var k = 0; k < swatches.length; k++) {
+        swatches[k].classList.toggle('active', swatches[k] === this);
+      }
+    });
+  }
+
+  $('penEraserBtn').addEventListener('click', function () {
+    state.penEraser = !state.penEraser;
+    this.classList.toggle('active', state.penEraser);
+  });
+
+  $('penClearBtn').addEventListener('click', function () {
+    clearPenCanvas();
+    showToast('직접 필기 레이어를 지웠어요.');
+  });
+
+  $('fingerDrawToggle').addEventListener('click', function () {
+    state.fingerDrawAllowed = !state.fingerDrawAllowed;
+    this.classList.toggle('active', state.fingerDrawAllowed);
+    this.textContent = '손가락 필기: ' + (state.fingerDrawAllowed ? '켜짐' : '꺼짐');
+  });
+
+  $('downloadPngBtn').addEventListener('click', exportBoardToPng);
+
+  // Generic modal close buttons
+  var closeModalBtns = document.querySelectorAll('[data-close-modal]');
+  for (var cm = 0; cm < closeModalBtns.length; cm++) {
+    closeModalBtns[cm].addEventListener('click', function () {
+      var id = this.getAttribute('data-close-modal');
+      $(id).classList.add('hidden');
+    });
+  }
+
+  $('confirmCancelBtn').addEventListener('click', function () {
+    $('confirmModal').classList.add('hidden');
+    state.confirmCallback = null;
+  });
+  $('confirmOkBtn').addEventListener('click', function () {
+    $('confirmModal').classList.add('hidden');
+    if (typeof state.confirmCallback === 'function') state.confirmCallback();
+    state.confirmCallback = null;
+  });
+
+  // Preload voices on Safari/Chrome
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+      };
+    }
+  } catch (e) {}
+
+  /* ===== 17. Init ===== */
+  buildDotCloud();
+  syncTutorUI();
+  syncApiUI();
+  renderBoards();
+})();
+</script>
+</body>
+</html>
